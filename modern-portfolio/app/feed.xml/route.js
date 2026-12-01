@@ -1,4 +1,5 @@
-import { DataStore } from '../../lib/dataStoreFirebase';
+import { WORK, formatDate } from '../../lib/work';
+import { NAME, TAGLINE } from '../../lib/site';
 
 function escapeXml(value) {
   return String(value ?? '')
@@ -9,15 +10,19 @@ function escapeXml(value) {
     .replace(/'/g, '&apos;');
 }
 
+// The feed used to carry the seven articles in Firestore and describe her with
+// a strapline she has outgrown. It now publishes the real catalogue, newest
+// first, and borrows its description from the same constant as every other
+// page.
 export async function GET() {
-  const articles = await DataStore.getArticles();
+  const articles = [...WORK].sort((a, b) => b.date.localeCompare(a.date));
 
   const xml = `<?xml version="1.0" encoding="UTF-8" ?>
   <rss version="2.0">
     <channel>
-      <title>Nazeefa Ahmed</title>
+      <title>${escapeXml(NAME)}</title>
       <link>https://nazeefaahmed.com</link>
-      <description>Reporter. Researcher. Photographer.</description>
+      <description>${escapeXml(TAGLINE)}</description>
       ${articles
         .map(
           (a) => `
@@ -25,6 +30,8 @@ export async function GET() {
         <title>${escapeXml(a.title)}</title>
         <link>${escapeXml(a.href)}</link>
         <source>${escapeXml(a.outlet)}</source>
+        <category>${escapeXml(a.kind)}</category>
+        <pubDate>${escapeXml(formatDate(a.date))}</pubDate>
       </item>`
         )
         .join('')}

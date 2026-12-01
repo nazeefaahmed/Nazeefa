@@ -1,54 +1,52 @@
 "use client";
 import { useEmailContact } from '../lib/useEmailContact';
+import { AVAILABILITY, EMAIL, SOCIALS } from '../lib/site';
 
-export default function ContactSection() {
+// The single contact block, used at the foot of every public page.
+//
+// It used to be hand-copied three times, which had already produced two
+// different behaviours: the homepage copied the address to the clipboard and
+// the other two opened a mail client. Same button, same look, different
+// result. One component means one behaviour.
+export default function ContactSection({ links = [], className = '' }) {
   const { showCopied, handleEmailClick } = useEmailContact();
 
   return (
-    <section id="contact" className="max-w-6xl mx-auto container-px mt-16 pt-16 pb-24 border-t border-ink">
-      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
-        Contact
-      </p>
+    <section
+      id="contact"
+      className={`max-w-6xl mx-auto container-px mt-16 pt-16 pb-24 border-t border-ink ${className}`}
+    >
+      <p className="meta uppercase tracking-[0.14em]">Contact</p>
 
-      <h2 className="font-serif text-display-md font-medium mt-4">
-        Available for assignments
-        <br />
-        and staff roles.
+      <h2 className="font-serif text-display-md font-medium mt-4 max-w-[18em]">
+        {AVAILABILITY}
       </h2>
 
       <div className="relative mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
         <button onClick={handleEmailClick} className="btn-ink">
-          nazeefa.ahm@gmail.com
+          {EMAIL}
         </button>
 
-        <a
-          href="https://www.linkedin.com/in/nazeefa-ahmed/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link-rust text-[13px] font-medium"
-        >
-          LinkedIn
-        </a>
-        <a
-          href="https://www.instagram.com/nazreports/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link-rust text-[13px] font-medium"
-        >
-          Instagram
-        </a>
-        <a
-          href="https://substack.com/@nazeefaahmed"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link-rust text-[13px] font-medium"
-        >
-          Substack
-        </a>
+        {SOCIALS.map((social) => (
+          <a
+            key={social.href}
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-accent text-[13px] font-medium"
+          >
+            {social.label}
+          </a>
+        ))}
 
-        {showCopied && (
-          <span className="meta animate-fade-in">Email copied</span>
-        )}
+        {/* Page-specific destinations, e.g. "See the work" from /about. */}
+        {links.map((link) => (
+          <a key={link.href} href={link.href} className="link-accent text-[13px] font-medium">
+            {link.label}
+          </a>
+        ))}
+
+        {showCopied && <span className="meta animate-fade-in">Email copied</span>}
       </div>
     </section>
   );

@@ -4,9 +4,14 @@ import { useEffect, useState } from 'react';
 
 // Rooted at "/" rather than bare fragments so these keep reaching the homepage
 // sections from any other route.
+//
+// About and the resume were previously unreachable: the about page existed but
+// nothing on the site linked to it, which made the strongest writing here
+// invisible to anyone who did not guess the URL.
 const NAV_LINKS = [
-  { href: '/#photos', label: 'On camera' },
-  { href: '/#work', label: 'Articles' },
+  { href: '/#work', label: 'Work' },
+  { href: '/about', label: 'About' },
+  { href: '/resume', label: 'Résumé' },
   { href: '/#contact', label: 'Contact' },
 ];
 
@@ -29,12 +34,15 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 bg-paper transition-[border-color] duration-200 ${
+      className={`no-print fixed top-0 left-0 right-0 z-50 bg-paper transition-[border-color] duration-200 ${
         scrolled || menuOpen ? 'border-b border-rule' : 'border-b border-transparent'
       }`}
     >
       <div className="max-w-6xl mx-auto container-px py-4 flex items-center justify-between">
-        <Link href="/" className="font-serif text-lg font-semibold tracking-[-0.01em]">
+        <Link
+          href="/"
+          className="font-display text-[15px] font-black uppercase tracking-[-0.01em]"
+        >
           Nazeefa Ahmed
         </Link>
 
@@ -44,7 +52,7 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-muted hover:text-rust transition-colors"
+                className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted hover:text-brand transition-colors"
               >
                 {link.label}
               </Link>

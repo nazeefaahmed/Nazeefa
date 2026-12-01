@@ -1,34 +1,73 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..700;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Editorial palette. Everything is a variable so the dark theme is one block of
-   overrides rather than a `dark:` twin on every element. */
-:root {
-  --paper: #FAF9F6;   /* warm stock, not clinical white */
-  --ink: #15181C;
-  --soft: #5C6470;    /* secondary prose */
-  --rust: #9B4A1E;    /* the single accent */
-  --rule: #E2DFD8;    /* hairlines, in place of borders and shadows */
-  --muted: #8A8578;   /* dates, mono labels */
-  --tile: #12161B;    /* behind video, always dark */
+/* ---------------------------------------------------------------------------
+   Direction: broadcast graphics meets financial data.
 
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+   The previous palette — warm cream stock, high-contrast serif, a single
+   terracotta accent — is the house style of every editorial template on the
+   internet, which is exactly why it read as plain. This one is keyed instead
+   to the two rooms Nazeefa actually works in: a TV control room and a
+   business desk.
+
+   Ground is a cool newsroom neutral rather than cream. Brand is the deep blue
+   of broadcast news graphics; signal is the red reserved for live and
+   breaking. Each beat carries its own flag colour, the way a newspaper
+   section front does, so colour is doing navigation work rather than
+   decoration.
+--------------------------------------------------------------------------- */
+:root {
+  --paper: #F6F8FB;   /* cool newsprint, not cream */
+  --surface: #FFFFFF; /* raised bands and tiles */
+  --ink: #080B11;
+  --soft: #35425A;    /* secondary prose, darkened for contrast */
+  --muted: #566480;   /* dates, mono labels, darkened for contrast */
+  --rule: #CFD7E2;    /* hairlines */
+
+  --brand: #1240E8;      /* broadcast blue — bars, chyrons, active states */
+  --brand-ink: #FFFFFF;  /* text sitting on --brand or --ink */
+  --signal: #F0330F;     /* live / breaking — the one hot colour */
+
+  --tile: #080B11;    /* behind video, always dark */
+
+  /* Section flags, saturated rather than greyed. These run at small sizes on
+     kickers and filter chips, so each still clears 4.5:1 on --paper; the
+     earlier set cleared it too but read as five shades of the same mud. */
+  --beat-housing: #1240E8;
+  --beat-economy: #00796B;
+  --beat-science: #7A1FC4;
+  --beat-politics: #CC1F12;
+  --beat-campus: #A35A00;
+
+  --font-display: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-sans: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-mono: 'IBM Plex Mono', Monaco, 'Courier New', monospace;
 
   color-scheme: light;
 }
 
 .dark {
-  --paper: #14161A;
-  --ink: #F1EFEA;
-  --soft: #A6ACB6;
-  --rust: #D98149;    /* lifted so it still passes contrast on dark stock */
-  --rule: #2A2F37;
-  --muted: #8B8578;
+  --paper: #080C13;
+  --surface: #131A25;
+  --ink: #F2F6FC;
+  --soft: #AEBCD2;
+  --muted: #8794AB;
+  --rule: #26303F;
+
+  --brand: #6E9CFF;      /* lifted so it still carries on dark stock */
+  --brand-ink: #080C13;
+  --signal: #FF6A42;
+
+  --beat-housing: #6E9CFF;
+  --beat-economy: #2FD9B8;
+  --beat-science: #C49BFF;
+  --beat-politics: #FF8168;
+  --beat-campus: #F2B24A;
+
   color-scheme: dark;
 }
 
@@ -52,13 +91,13 @@
 
   /* Keyboard users had no visible focus ring anywhere on the site. */
   :focus-visible {
-    outline: 2px solid var(--rust);
+    outline: 2px solid var(--brand);
     outline-offset: 2px;
     border-radius: 1px;
   }
 
   ::selection {
-    background: var(--rust);
+    background: var(--brand);
     color: var(--paper);
   }
 }
@@ -82,17 +121,34 @@
     @apply px-6 sm:px-8 md:px-12 lg:px-16;
   }
 
-  /* Small mono label sitting above a section, over a hard rule. */
-  .section-title {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
+  /* ------------------------------------------------------------- chyron
+     The signature device. A lower third is the bar a broadcast editor drops
+     over the bottom of a shot to say who is speaking — a solid block, a hard
+     accent edge, type in caps. Nazeefa builds these for a living, so the
+     section headers on her own site are built the same way: solid ink block,
+     signal-red flag on the leading edge, label in tight uppercase Archivo.
+     It is the one loud element on the page, and everything else stays quiet
+     around it. */
+  .chyron {
+    display: inline-flex;
+    align-items: center;
+    background: var(--ink);
+    color: var(--brand-ink);
+    border-left: 5px solid var(--signal);
+    padding: 8px 16px 8px 13px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--muted);
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--ink);
-    display: block;
+    line-height: 1;
+  }
+
+  /* The rule the chyron sits on, carrying across the full measure. */
+  .chyron-rule {
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    align-items: flex-end;
   }
 
   .hed {
@@ -102,18 +158,21 @@
     line-height: 1.26;
   }
 
+  /* Outlet names. Colour comes from the beat flag when one is set, so a
+     reader scanning the page can tell a housing story from a science story
+     before reading a word of it. */
   .kicker {
     font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--rust);
+    color: var(--flag, var(--brand));
   }
 
   .meta {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     color: var(--muted);
   }
 
@@ -137,15 +196,24 @@
     color: var(--ink);
   }
 
-  .link-rust {
-    color: var(--rust);
-    border-bottom: 1px solid color-mix(in srgb, var(--rust) 35%, transparent);
+  .link-accent {
+    color: var(--brand);
+    border-bottom: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
     padding-bottom: 1px;
     transition: border-color 0.18s ease;
   }
 
-  .link-rust:hover {
-    border-bottom-color: var(--rust);
+  .link-accent:hover {
+    border-bottom-color: var(--brand);
+  }
+
+  /* A raised band. The old page was one unbroken field of paper from top to
+     bottom, which is most of why it read as flat; this gives the eye a floor
+     change at the points where the content changes register. */
+  .band {
+    background: var(--surface);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
   }
 
   /* Still used by the admin panel, which keeps its own look. */
@@ -165,4 +233,66 @@
 
   .font-serif-ed { font-family: var(--font-serif); }
   .font-mono-ed { font-family: var(--font-mono); }
+}
+
+/* Résumé printing. The page is the artefact, but a recruiter who wants a file
+   should get a clean one from ⌘P rather than a screenshot of a website —
+   so the fixed header, the footer, the theme and the dark palette all drop
+   out, and the hairline structure carries the document on paper the same way
+   it does on screen. */
+@media print {
+  :root {
+    --paper: #FFFFFF;
+    --ink: #000000;
+    --soft: #2A2A2A;
+    --brand: #000000;
+    --rule: #BBBBBB;
+    --muted: #444444;
+  }
+
+  /* Printing from dark mode must not produce a black page. */
+  .dark {
+    --paper: #FFFFFF;
+    --ink: #000000;
+    --soft: #2A2A2A;
+    --brand: #000000;
+    --rule: #BBBBBB;
+    --muted: #444444;
+  }
+
+  @page {
+    margin: 0.5in;
+  }
+
+  html {
+    font-size: 10.5pt;
+  }
+
+  /* The site chrome opts out by class. Selecting `header` by element would
+     also catch the homepage hero, which is itself a <header>, and selecting
+     by position would break the first time the theme wrapper changes. */
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    max-width: none !important;
+  }
+
+  /* Underlines on every link turn a linked résumé into a striped page. */
+  .link-accent {
+    border-bottom: none;
+    color: #000000;
+  }
+
+  section {
+    break-inside: avoid-page;
+    margin-top: 18pt !important;
+  }
+
+  .rule-b {
+    break-inside: avoid;
+  }
 }

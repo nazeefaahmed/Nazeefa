@@ -1,18 +1,20 @@
+import { IDENTITY, NAME, TAGLINE } from '../lib/site';
+
 export const metadata = {
-  title: 'Nazeefa Ahmed — Reporter • Researcher • Photographer',
-  description: 'New York–based multimedia reporter and student at the Craig Newmark Graduate School of Journalism.',
+  title: `${NAME} · Multimedia Journalist & Producer`,
+  description: `${IDENTITY} ${TAGLINE}`,
   metadataBase: new URL('https://nazeefaahmed.com'),
   openGraph: {
-    title: 'Nazeefa Ahmed',
-    description: 'Reporter. Researcher. Photographer.',
+    title: NAME,
+    description: TAGLINE,
     url: 'https://nazeefaahmed.com',
-    siteName: 'Nazeefa Ahmed',
+    siteName: NAME,
     type: 'website'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nazeefa Ahmed',
-    description: 'Reporter. Researcher. Photographer.'
+    title: NAME,
+    description: TAGLINE
   }
 };
 
