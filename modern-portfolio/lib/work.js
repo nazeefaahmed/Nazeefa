@@ -797,10 +797,19 @@ export const WORK = [
   },
 
   {
-    title: 'New York City mayoral election coverage',
+    title: 'New York City mayoral election, the night before',
     outlet: '@nazreports',
     date: '2025-11-03',
     href: 'https://www.instagram.com/p/DQmqLeIDlrr/',
+    kind: 'audio',
+    beats: ['politics'],
+    format: 'Audio',
+  },
+  {
+    title: 'New York City mayoral election, election day',
+    outlet: '@nazreports',
+    date: '2025-11-04',
+    href: 'https://www.instagram.com/p/DQqVINHgARc/',
     kind: 'audio',
     beats: ['politics'],
     format: 'Audio',

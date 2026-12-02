@@ -25,9 +25,7 @@ export default function HeroShowcase() {
 
           return (
           <figure key={item.href} className="w-full sm:w-[300px] lg:w-[320px]">
-            <div className="border border-rule bg-surface">
-              <MediaEmbed src={embed} title={item.title} />
-            </div>
+            <MediaEmbed src={embed} title={item.title} />
 
             <figcaption className="mt-3">
               <div className="flex items-baseline gap-3">

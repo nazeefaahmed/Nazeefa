@@ -167,15 +167,21 @@ function GenericFrame({ src, title }) {
 
 /* --------------------------------------------------------------------- Tile */
 
+// Square-cornered and on the palette tokens. This was left on the old design
+// system: a 2xl radius and a slate ring, sitting inside the square hairline
+// border its callers draw. A rounded box inside a square box leaves a visible
+// gap at all four corners, which is the dead space around every clip.
+//
+// The ground is --surface rather than --tile because both platforms render
+// their cards on white; a dark tile showed as a rim down the sides.
 function Tile({ containerRef, style, children }) {
   return (
     <div
       ref={containerRef}
-      className="relative w-full overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-800"
+      className="relative w-full overflow-hidden bg-surface border border-rule"
       style={style}
     >
       {children}
-      <div className="absolute inset-0 ring-1 ring-inset ring-slate-900/10 dark:ring-white/10 rounded-2xl pointer-events-none" />
     </div>
   );
 }
