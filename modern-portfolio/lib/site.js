@@ -11,6 +11,11 @@ export const NAME = 'Nazeefa Ahmed';
 export const LOCATION = 'New York City';
 export const EMAIL = 'nazeefa.ahm@gmail.com';
 
+// How the homepage opens. Written as one sentence split across two sizes,
+// so the comma at the end of the greeting runs on into the line beneath it.
+export const GREETING = 'Hi, I\u2019m Nazeefa,';
+export const GREETING_SUB = 'a multimedia journalist based in New York City.';
+
 // The one-line description of the work. Used by the hero, the page metadata
 // and the share card so all three say the same thing.
 export const TAGLINE =

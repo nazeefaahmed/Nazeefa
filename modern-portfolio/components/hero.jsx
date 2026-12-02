@@ -1,67 +1,30 @@
-import Image from 'next/image';
 import HeroShowcase from './hero-showcase';
 import { OUTLETS } from '../lib/work';
-import { LOCATION, NAME, TAGLINE } from '../lib/site';
+import { GREETING, GREETING_SUB } from '../lib/site';
 
-// The hero is built as a title card rather than a page heading. A broadcast
-// package opens on a name and a location super before anyone speaks, and that
-// is exactly the job this does: say who, say where, then roll the tape.
+// The hero opens by introducing her rather than by stamping a name. It was a
+// broadcast title card, her name in heavy caps over a location super, which
+// is correct for a news graphic and cold for a person's own site.
 //
-// The name is set in heavy Archivo caps on a very tight track, which is the
-// register of news graphics rather than of a magazine masthead — the serif
-// display it replaces was the single most generic thing on the page.
+// The greeting runs on into the line beneath it, so the two read as one
+// sentence broken across two sizes.
 export default function Hero() {
   return (
     <header className="max-w-6xl mx-auto container-px pt-28 lg:pt-32">
-      {/* Location super. The filled square is the tally light — the lamp that
-          says a camera is hot — which is the smallest possible way to put the
-          on-camera half of the work before the viewer. */}
-      <div className="grid lg:grid-cols-[1fr_280px] lg:gap-14 lg:items-end">
-      <div>
-      <p className="flex items-center gap-2.5">
-        <span
-          className="inline-block h-2 w-2 bg-signal shrink-0"
-          aria-hidden="true"
-        />
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-ink">
-          {LOCATION}
-        </span>
-      </p>
-
+      {/* The location super and its tally light are gone: the line below now
+          says New York City, and stating it twice in three lines was the
+          clumsiest thing on the page. The headshot that sat to the right of
+          this is gone too; it still runs on /about. */}
       <h1
-        className="font-display font-black uppercase mt-4
-                   text-[clamp(44px,9vw,104px)] leading-[0.92] tracking-[-0.035em]"
+        className="font-display font-black
+                   text-[clamp(38px,7.4vw,84px)] leading-[1.02] tracking-[-0.035em]"
       >
-        {NAME.split(' ').map((word) => (
-          <span key={word} className="block">
-            {word}
-          </span>
-        ))}
+        {GREETING}
       </h1>
 
-      <p className="font-serif text-[clamp(17px,2vw,23px)] text-soft mt-6 max-w-[30em] leading-[1.45]">
-{TAGLINE}
+      <p className="font-serif text-[clamp(19px,2.3vw,30px)] text-soft mt-3 max-w-[22em] leading-[1.3]">
+        {GREETING_SUB}
       </p>
-
-      </div>
-
-      {/* A recruiter should know whose portfolio this is before they read a
-          word. The headshot was buried on /about, so the homepage carried no
-          picture of her at all, which is most of why it read as flat. It sits
-          beside the title card rather than above it, so it costs no scroll. */}
-      <div className="mt-8 lg:mt-0 max-w-[220px] lg:max-w-none">
-        <div className="relative aspect-[3/4] overflow-hidden border border-rule bg-surface">
-          <Image
-            src="/nazeefa-headshot.jpg"
-            alt="Nazeefa Ahmed"
-            fill
-            sizes="(max-width: 1024px) 220px, 280px"
-            className="object-cover object-top"
-            priority
-          />
-        </div>
-      </div>
-      </div>
 
       {/* Newsrooms she has bylines in, then the organisations she produces
           for. Headed "bylines and clients" rather than "work has appeared in"
