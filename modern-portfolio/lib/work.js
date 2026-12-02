@@ -25,22 +25,18 @@ export const MEDIA = [
   {
     id: 'articles',
     label: 'Articles',
-    blurb: 'Reported stories for business, science and local desks.',
   },
   {
     id: 'video',
     label: 'Video',
-    blurb: 'Television packages and live shots, reported and fronted.',
   },
   {
     id: 'audio',
     label: 'Audio',
-    blurb: 'Hosted, reported and edited audio.',
   },
   {
     id: 'social',
     label: 'Social',
-    blurb: 'Platform-native vertical video, scripted, shot and cut.',
   },
 ];
 
@@ -50,58 +46,46 @@ export const KINDS = [
     id: 'business',
     medium: 'articles',
     label: 'Business & housing',
-    blurb:
-      'Thirty-eight stories in one summer for National Mortgage News and Digital Insurance, on daily deadline.',
   },
   {
     id: 'markets',
     medium: 'articles',
     label: 'Economy & markets',
-    blurb:
-      'Earnings, equities and economic indicators, and the workers on the other side of them.',
   },
   {
     id: 'science',
     medium: 'articles',
     label: 'Science',
-    blurb: 'Peer-reviewed research turned into stories a non-specialist can use.',
   },
   {
     id: 'leadership',
     medium: 'articles',
     label: 'Campus & student press',
-    blurb:
-      'Three years at a daily student paper, the last as editor-in-chief of Volume 64.',
   },
   {
     id: 'citywire',
     medium: 'articles',
     label: 'City, politics & labour',
-    blurb: 'General-assignment reporting for the Newmark city wire and The Chief.',
   },
   {
     id: 'on-camera',
     medium: 'video',
     label: 'Television & live',
-    blurb: 'Packages for the city wire and the graduate newsroom, plus live shots.',
   },
   {
     id: 'audio',
     medium: 'audio',
     label: 'Audio',
-    blurb: 'Hosted, reported and edited.',
   },
   {
     id: 'explainers',
     medium: 'social',
     label: 'Reporting',
-    blurb: 'Vertical video reported, written and hosted for her own audience.',
   },
   {
     id: 'production',
     medium: 'social',
     label: 'Brand & community',
-    blurb: 'Concept to publication for institutions, cut in Premiere Pro.',
   },
 ];
 

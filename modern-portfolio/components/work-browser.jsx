@@ -296,10 +296,6 @@ export default function WorkBrowser() {
               </h3>
             </div>
 
-            <p className="text-soft text-sm leading-relaxed max-w-[44em] mt-3.5">
-              {section.blurb}
-            </p>
-
             {section.groups.map((group) => (
               <Group key={group.id} group={group} showLabel={section.groups.length > 1} />
             ))}
