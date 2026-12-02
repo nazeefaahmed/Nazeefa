@@ -68,9 +68,8 @@ export default function Hero() {
           because the two are different credentials and an editor reads the
           latter as a list of publications. Not links: sending a recruiter
           off-site from the first screen is the opposite of the point. */}
-      <div className="rule-t mt-10 pt-5">
-        <p className="meta uppercase tracking-[0.14em]">Bylines and clients</p>
-        <ul className="flex flex-wrap gap-x-7 gap-y-1 mt-3">
+      <div className="rule-t mt-10 pt-6">
+        <ul className="flex flex-wrap gap-x-7 gap-y-1">
           {OUTLETS.map((outlet) => (
             <li
               key={outlet}

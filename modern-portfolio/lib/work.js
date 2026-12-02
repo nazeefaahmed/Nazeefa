@@ -23,8 +23,8 @@
 export const MEDIA = [
   { id: 'all', label: 'All media' },
   {
-    id: 'writing',
-    label: 'Writing',
+    id: 'articles',
+    label: 'Articles',
     blurb: 'Reported stories for business, science and local desks.',
   },
   {
@@ -48,34 +48,34 @@ export const MEDIA = [
 export const KINDS = [
   {
     id: 'business',
-    medium: 'writing',
+    medium: 'articles',
     label: 'Business & housing',
     blurb:
       'Thirty-eight stories in one summer for National Mortgage News and Digital Insurance, on daily deadline.',
   },
   {
     id: 'markets',
-    medium: 'writing',
+    medium: 'articles',
     label: 'Economy & markets',
     blurb:
       'Earnings, equities and economic indicators, and the workers on the other side of them.',
   },
   {
     id: 'science',
-    medium: 'writing',
+    medium: 'articles',
     label: 'Science',
     blurb: 'Peer-reviewed research turned into stories a non-specialist can use.',
   },
   {
     id: 'leadership',
-    medium: 'writing',
+    medium: 'articles',
     label: 'Campus & student press',
     blurb:
       'Three years at a daily student paper, the last as editor-in-chief of Volume 64.',
   },
   {
     id: 'citywire',
-    medium: 'writing',
+    medium: 'articles',
     label: 'City, politics & labour',
     blurb: 'General-assignment reporting for the Newmark city wire and The Chief.',
   },
@@ -797,22 +797,22 @@ export const WORK = [
   },
 
   {
-    title: 'New York City mayoral election, the night before',
+    title: 'Local newscast: the New York City election',
     outlet: '@nazreports',
     date: '2025-11-03',
     href: 'https://www.instagram.com/p/DQmqLeIDlrr/',
     kind: 'audio',
     beats: ['politics'],
-    format: 'Audio',
+    format: 'Radio newscast',
+    note: 'Written and read for air the night before the mayoral election.',
   },
   {
-    title: 'New York City mayoral election, election day',
+    title: 'Muslims of New York',
     outlet: '@nazreports',
     date: '2025-11-04',
     href: 'https://www.instagram.com/p/DQqVINHgARc/',
     kind: 'audio',
     beats: ['politics'],
-    format: 'Audio',
   },
 
   /* ---------------------------------------------------------- production */
@@ -939,6 +939,7 @@ export const WORK = [
 export const SHOWCASE_HREFS = [
   'https://www.tiktok.com/@sciencemagazine/video/7537326976789400862',
   'https://www.instagram.com/p/DYP2xGqvi2c/',
+  'https://www.instagram.com/p/DQmqLeIDlrr/',
 ];
 
 export const SHOWCASE = SHOWCASE_HREFS.map((href) =>

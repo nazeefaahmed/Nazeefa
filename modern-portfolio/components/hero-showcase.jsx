@@ -16,15 +16,13 @@ export default function HeroShowcase() {
 
   return (
     <section className="mt-10" aria-label="Featured work">
-      <p className="meta uppercase tracking-[0.14em]">Start here</p>
-
-      <div className="mt-4 flex flex-wrap gap-6">
+      <div className="flex flex-wrap gap-6">
         {SHOWCASE.map((item) => {
           const embed = embedUrlFor(item.href);
           if (!embed) return null;
 
           return (
-          <figure key={item.href} className="w-full sm:w-[300px] lg:w-[320px]">
+          <figure key={item.href} className="w-full sm:w-[290px] lg:w-[300px]">
             <MediaEmbed src={embed} title={item.title} />
 
             <figcaption className="mt-3">

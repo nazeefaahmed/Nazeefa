@@ -7,7 +7,7 @@ import { EMAIL, NAME, SOCIALS, TAGLINE_SHORT } from '../lib/site';
 // look once they have finished scrolling.
 const SECTIONS = [
   { href: '/#work', label: 'Selected work' },
-  { href: '/#writing', label: 'Writing' },
+  { href: '/#articles', label: 'Articles' },
   { href: '/#video', label: 'Video' },
   { href: '/#audio', label: 'Audio' },
   { href: '/#social', label: 'Social' },

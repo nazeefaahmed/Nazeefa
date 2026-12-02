@@ -109,11 +109,15 @@ function InstagramFrame({ src, title }) {
 // iframe is given exactly that width and the whole card is scaled to the tile —
 // the embed lays itself out as TikTok intends, then we scale it up bodily.
 //
-// Measured against the live embed, in the embed's own (unscaled) pixels: the
-// video is a 9:16 box spanning the column, and the "Watch now" bar, author,
-// caption and sound rows stack beneath it.
+// Measured against the live embed, in the embed's own (unscaled) pixels.
+//
+// This was 855, which described a card that no longer exists: TikTok used to
+// stack a "Watch now" bar, author, caption and sound rows beneath the video.
+// It now renders the 9:16 video alone with the controls overlaid, so 325 wide
+// comes to 578 tall (325 x 16/9 = 577.8). The extra 277px showed as a block
+// of empty white below every TikTok clip.
 const TIKTOK_COLUMN_WIDTH = 325;
-const TIKTOK_CARD_HEIGHT = 855;
+const TIKTOK_CARD_HEIGHT = 578;
 
 function TikTokFrame({ src, title }) {
   const [containerRef, width] = useElementWidth();

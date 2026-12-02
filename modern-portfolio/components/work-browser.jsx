@@ -43,38 +43,6 @@ function WorkRow({ item }) {
   );
 }
 
-// The front-page lead. Deliberately much larger than a WorkRow: a portfolio
-// where every item is the same size tells a recruiter nothing about what the
-// reporter is proudest of.
-function LeadStory({ item }) {
-  return (
-    <a
-      href={item.href}
-      target="_blank"
-      rel="noopener"
-      className="group block rule-b py-7 transition-colors hover:bg-brand/[0.035]"
-    >
-      <div className="flex items-baseline gap-4">
-        <span className="kicker" style={{ '--flag': flagFor(item) }}>
-          {item.outlet}
-        </span>
-        {item.format && <span className="meta uppercase tracking-[0.08em]">{item.format}</span>}
-        <span className="meta ml-auto whitespace-nowrap">{formatDate(item.date)}</span>
-      </div>
-
-      <h3 className="hed text-[clamp(26px,4vw,42px)] mt-3 max-w-[26em] transition-colors group-hover:text-brand">
-        {item.title}
-      </h3>
-
-      {item.note && (
-        <p className="text-soft text-[clamp(15px,1.5vw,17px)] mt-3 leading-relaxed max-w-[40em]">
-          {item.note}
-        </p>
-      )}
-    </a>
-  );
-}
-
 function Chip({ active, children, ...props }) {
   return (
     <button
@@ -124,9 +92,7 @@ function Group({ group, showLabel }) {
 
   return (
     <div className="mt-8 first:mt-5">
-      {showLabel && (
-        <h3 className="font-serif text-[19px] font-semibold rule-b pb-2.5">{group.label}</h3>
-      )}
+      {showLabel && <h4 className="kicker">{group.label}</h4>}
 
       {/* Mode headings only make sense against the full set; in a four-item
           preview they would label groups of one. */}
@@ -253,20 +219,16 @@ export default function WorkBrowser() {
           </p>
         )}
 
-        {featured.length > 0 ? (
+        {/* Every piece sets at the same size. There used to be a newspaper
+            style lead here, the first featured piece at 42px against 21px for
+            everything else, but singling one story out read as an oversized
+            row rather than as a front page. */}
+        {featured.length > 0 && (
           <div className="mt-6">
-            <LeadStory item={featured[0]} />
-            {featured.slice(1).map((item) => (
+            {featured.map((item) => (
               <WorkRow key={item.href} item={item} />
             ))}
           </div>
-        ) : (
-          visible.length > 0 && (
-            <p className="text-soft text-sm mt-6">
-              Nothing flagged as selected work in this combination. The full list below
-              still applies.
-            </p>
-          )
         )}
 
         {visible.length === 0 && (
@@ -274,25 +236,34 @@ export default function WorkBrowser() {
             No pieces match that combination yet. Try widening either filter.
           </p>
         )}
+
+        {/* The media sit inside this section rather than beside it. They
+            used to be top-level sections carrying the same chyron as
+            "Selected work", which made Social read as a category of its own
+            standing alongside the work instead of a part of it. Same content,
+            demoted one level: the chyron marks the section, the display face
+            marks a medium within it. */}
+        {sections.map((section) => (
+          <div key={section.id} id={section.id} className="pt-14 lg:pt-16 scroll-mt-24">
+            <div className="flex flex-wrap items-baseline gap-x-4 rule-b pb-3">
+              <h3 className="font-display text-[clamp(19px,2.3vw,25px)] font-black uppercase tracking-[-0.01em]">
+                {section.label}
+              </h3>
+              <span className="meta ml-auto whitespace-nowrap">
+                {section.items.length} {section.items.length === 1 ? 'piece' : 'pieces'}
+              </span>
+            </div>
+
+            <p className="text-soft text-sm leading-relaxed max-w-[44em] mt-3.5">
+              {section.blurb}
+            </p>
+
+            {section.groups.map((group) => (
+              <Group key={group.id} group={group} showLabel={section.groups.length > 1} />
+            ))}
+          </div>
+        ))}
       </section>
-
-      {/* Medium is the outer structure. Subject groupings sit inside it, and
-          only appear when a medium holds more than one of them. */}
-      {sections.map((section) => (
-        <section
-          key={section.id}
-          id={section.id}
-          className="max-w-6xl mx-auto container-px pt-16 lg:pt-20"
-        >
-          <SectionHead count={section.items.length}>{section.label}</SectionHead>
-
-          <p className="text-soft text-sm leading-relaxed max-w-[44em] mt-4">{section.blurb}</p>
-
-          {section.groups.map((group) => (
-            <Group key={group.id} group={group} showLabel={section.groups.length > 1} />
-          ))}
-        </section>
-      ))}
     </>
   );
 }
