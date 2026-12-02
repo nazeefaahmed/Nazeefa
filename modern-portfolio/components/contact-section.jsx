@@ -14,7 +14,7 @@ export default function ContactSection({ links = [], className = '' }) {
   return (
     <section
       id="contact"
-      className={`max-w-6xl mx-auto container-px mt-16 pt-16 pb-24 border-t border-ink ${className}`}
+      className={`max-w-6xl mx-auto container-px mt-16 pt-16 pb-16 border-t border-ink ${className}`}
     >
       <p className="meta uppercase tracking-[0.14em]">Contact</p>
 

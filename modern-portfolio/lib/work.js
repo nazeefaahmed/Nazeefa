@@ -94,8 +94,8 @@ export const KINDS = [
   {
     id: 'explainers',
     medium: 'social',
-    label: 'Reporting explainers',
-    blurb: 'Scripted vertical explainers, written and hosted for a newsroom audience.',
+    label: 'Reporting',
+    blurb: 'Vertical video reported, written and hosted for her own audience.',
   },
   {
     id: 'production',
@@ -811,8 +811,9 @@ export const WORK = [
     outlet: '@nazreports',
     date: '2025-11-04',
     href: 'https://www.instagram.com/p/DQqVINHgARc/',
-    kind: 'audio',
+    kind: 'explainers',
     beats: ['politics'],
+    format: 'Vertical video',
   },
 
   /* ---------------------------------------------------------- production */

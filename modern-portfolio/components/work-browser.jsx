@@ -14,31 +14,60 @@ import {
   mediumFor,
 } from '../lib/work';
 
-// One row in a list of work. The headline carries the weight; outlet and date
-// sit in mono above and beside it, the way a kicker and folio would in print.
-function WorkRow({ item }) {
+// Selected work as cards rather than rows.
+//
+// There is no artwork to lean on: National Mortgage News and Science serve a
+// generic house image for every story, so a photo grid would be the same tile
+// repeated thirty times. The colour therefore comes from the beat flag, worn
+// as a bar across the top of each card, which is the same signal the outlet
+// kicker already carries and the same device as the chyron.
+function WorkCard({ item }) {
+  const flag = flagFor(item);
+
   return (
     <a
       href={item.href}
       target="_blank"
       rel="noopener"
-      className="group block rule-b py-5 transition-colors hover:bg-brand/[0.035]"
+      className="group flex flex-col border border-rule bg-surface
+                 transition-colors hover:border-ink"
     >
-      <div className="flex items-baseline gap-4">
-        <span className="kicker" style={{ '--flag': flagFor(item) }}>
-          {item.outlet}
-        </span>
-        {item.format && <span className="meta uppercase tracking-[0.08em]">{item.format}</span>}
-        <span className="meta ml-auto whitespace-nowrap">{formatDate(item.date)}</span>
+      <span
+        className="block h-[5px] shrink-0"
+        style={{ background: flag || 'var(--brand)' }}
+        aria-hidden="true"
+      />
+
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="kicker" style={{ '--flag': flag }}>
+            {item.outlet}
+          </span>
+          {item.format && (
+            <span className="meta uppercase tracking-[0.1em]">{item.format}</span>
+          )}
+        </div>
+
+        <h3 className="hed text-[20px] mt-2.5 transition-colors group-hover:text-brand">
+          {item.title}
+        </h3>
+
+        {item.note && (
+          <p className="text-soft text-sm mt-2 leading-relaxed line-clamp-3">{item.note}</p>
+        )}
+
+        {/* Pinned to the foot so the dates line up across cards of
+            different heights. */}
+        <div className="flex items-baseline gap-3 mt-auto pt-5">
+          <span className="meta">{formatDate(item.date)}</span>
+          <span
+            className="meta ml-auto text-ink transition-transform group-hover:translate-x-0.5"
+            aria-hidden="true"
+          >
+            &rarr;
+          </span>
+        </div>
       </div>
-
-      <h3 className="hed text-[clamp(17px,1.9vw,21px)] mt-2 max-w-[34em] transition-colors group-hover:text-brand">
-        {item.title}
-      </h3>
-
-      {item.note && (
-        <p className="text-soft text-sm mt-1.5 leading-relaxed max-w-[44em]">{item.note}</p>
-      )}
     </a>
   );
 }
@@ -82,7 +111,9 @@ function FilterRow({ label, options, value, onChange }) {
   );
 }
 
-const PREVIEW_COUNT = 4;
+// Three fills exactly one row of the grid, so a collapsed grouping never
+// leaves a ragged half row.
+const PREVIEW_COUNT = 3;
 
 function Group({ group, showLabel }) {
   const [open, setOpen] = useState(false);
@@ -106,25 +137,25 @@ function Group({ group, showLabel }) {
         </h4>
       )}
 
-      {/* Mode headings only make sense against the full set; in a four-item
+      {/* Mode headings only make sense against the full set; in a three-item
           preview they would label groups of one. */}
       {open && group.modes ? (
         group.modes.map((mode) => (
-          <div key={mode.id} className="mt-6 first:mt-4">
+          <div key={mode.id} className="mt-7 first:mt-5">
             <h5 className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
               {mode.label}
             </h5>
-            <div className="mt-1">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-3">
               {mode.items.map((item) => (
-                <WorkRow key={item.href} item={item} />
+                <WorkCard key={item.href} item={item} />
               ))}
             </div>
           </div>
         ))
       ) : (
-        <div className="mt-1">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">
           {(open ? group.items : preview).map((item) => (
-            <WorkRow key={item.href} item={item} />
+            <WorkCard key={item.href} item={item} />
           ))}
         </div>
       )}
@@ -238,9 +269,9 @@ export default function WorkBrowser() {
             everything else, but singling one story out read as an oversized
             row rather than as a front page. */}
         {featured.length > 0 && (
-          <div className="mt-6">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-6">
             {featured.map((item) => (
-              <WorkRow key={item.href} item={item} />
+              <WorkCard key={item.href} item={item} />
             ))}
           </div>
         )}
@@ -259,13 +290,10 @@ export default function WorkBrowser() {
             marks a medium within it. */}
         {sections.map((section) => (
           <div key={section.id} id={section.id} className="pt-14 lg:pt-16 scroll-mt-24">
-            <div className="flex flex-wrap items-baseline gap-x-4 rule-b pb-3">
+            <div className="rule-b pb-3">
               <h3 className="font-display text-[clamp(19px,2.3vw,25px)] font-black uppercase tracking-[-0.01em]">
                 {section.label}
               </h3>
-              <span className="meta ml-auto whitespace-nowrap">
-                {section.items.length} {section.items.length === 1 ? 'piece' : 'pieces'}
-              </span>
             </div>
 
             <p className="text-soft text-sm leading-relaxed max-w-[44em] mt-3.5">

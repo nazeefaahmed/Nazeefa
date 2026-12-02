@@ -31,12 +31,18 @@ export default function Hero() {
           because the two are different credentials and an editor reads the
           latter as a list of publications. Not links: sending a recruiter
           off-site from the first screen is the opposite of the point. */}
-      <div className="rule-t mt-10 pt-6">
-        <ul className="flex flex-wrap gap-x-7 gap-y-1">
+      <div className="rule-t mt-10 pt-5">
+        <p className="meta uppercase tracking-[0.14em]">Work in</p>
+
+        {/* Sized to clear the seven names on one line at the container's
+            full width. Below that it wraps rather than overflowing, because
+            forcing a single line on a phone would just cut the list off. */}
+        <ul className="flex flex-wrap lg:flex-nowrap gap-x-5 xl:gap-x-7 gap-y-1 mt-2.5">
           {OUTLETS.map((outlet) => (
             <li
               key={outlet}
-              className="font-display text-[clamp(14px,1.6vw,18px)] font-semibold tracking-[-0.01em]"
+              className="font-display text-[clamp(13px,1.35vw,16px)] font-semibold
+                         tracking-[-0.01em] whitespace-nowrap"
             >
               {outlet}
             </li>
