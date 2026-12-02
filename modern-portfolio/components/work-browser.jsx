@@ -92,14 +92,28 @@ function Group({ group, showLabel }) {
 
   return (
     <div className="mt-8 first:mt-5">
-      {showLabel && <h4 className="kicker">{group.label}</h4>}
+      {/* Deliberately not .kicker. That class is what the outlet name on every
+          row uses, so a grouping set in it looked identical to a masthead and
+          the page appeared to list a newsroom called "Business & housing".
+          This is the display face in ink with a signal tick, echoing the
+          chyron, so it reads as a heading at a glance. */}
+      {showLabel && (
+        <h4
+          className="font-display text-[13px] font-bold uppercase tracking-[0.12em]
+                     text-ink border-l-[3px] border-signal pl-2.5 mt-1"
+        >
+          {group.label}
+        </h4>
+      )}
 
       {/* Mode headings only make sense against the full set; in a four-item
           preview they would label groups of one. */}
       {open && group.modes ? (
         group.modes.map((mode) => (
           <div key={mode.id} className="mt-6 first:mt-4">
-            <h4 className="kicker text-muted">{mode.label}</h4>
+            <h5 className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+              {mode.label}
+            </h5>
             <div className="mt-1">
               {mode.items.map((item) => (
                 <WorkRow key={item.href} item={item} />
