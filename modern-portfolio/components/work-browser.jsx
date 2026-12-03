@@ -14,6 +14,18 @@ import {
   mediumFor,
 } from '../lib/work';
 
+// Column spans for the selected-work front, as a repeating cycle that always
+// fills a twelve column row: 7+5, 5+7, 6+6. Literal class strings, because
+// Tailwind scans the source for them and would not generate a computed name.
+const FEATURE_SPANS = [
+  { className: 'lg:col-span-7', wide: true },
+  { className: 'lg:col-span-5', wide: false },
+  { className: 'lg:col-span-5', wide: false },
+  { className: 'lg:col-span-7', wide: true },
+  { className: 'lg:col-span-6', wide: true },
+  { className: 'lg:col-span-6', wide: true },
+];
+
 // Selected work as cards rather than rows.
 //
 // There is no artwork to lean on: National Mortgage News and Science serve a
@@ -21,7 +33,7 @@ import {
 // repeated thirty times. The colour therefore comes from the beat flag, worn
 // as a bar across the top of each card, which is the same signal the outlet
 // kicker already carries and the same device as the chyron.
-function WorkCard({ item }) {
+function WorkCard({ item, feature = false }) {
   const flag = flagFor(item);
 
   return (
@@ -29,7 +41,7 @@ function WorkCard({ item }) {
       href={item.href}
       target="_blank"
       rel="noopener"
-      className="group flex flex-col border border-rule bg-surface
+      className="group flex h-full flex-col border border-rule bg-surface
                  transition-colors hover:border-ink"
     >
       <span
@@ -48,12 +60,22 @@ function WorkCard({ item }) {
           )}
         </div>
 
-        <h3 className="hed text-[20px] mt-2.5 transition-colors group-hover:text-brand">
+        <h3
+          className={`hed mt-2.5 transition-colors group-hover:text-brand ${
+            feature ? 'text-[clamp(22px,2.4vw,30px)]' : 'text-[20px]'
+          }`}
+        >
           {item.title}
         </h3>
 
         {item.note && (
-          <p className="text-soft text-sm mt-2 leading-relaxed line-clamp-3">{item.note}</p>
+          <p
+            className={`text-soft mt-2 leading-relaxed ${
+              feature ? 'text-[15px] line-clamp-4' : 'text-sm line-clamp-3'
+            }`}
+          >
+            {item.note}
+          </p>
         )}
 
         {/* Pinned to the foot so the dates line up across cards of
@@ -268,11 +290,22 @@ export default function WorkBrowser() {
             style lead here, the first featured piece at 42px against 21px for
             everything else, but singling one story out read as an oversized
             row rather than as a front page. */}
+        {/* Twelve columns with unequal spans, which is the device every
+            editorial reference uses to stop a grid reading as a table. The
+            cycle tiles exactly: 7+5, then 5+7, then 6+6, so each row is full
+            but no two rows share a rhythm. Cards on a wide span carry a
+            larger headline, so the hierarchy comes from the grid rather than
+            from singling one story out in oversized type. */}
         {featured.length > 0 && (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-6">
-            {featured.map((item) => (
-              <WorkCard key={item.href} item={item} />
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 mt-6">
+            {featured.map((item, index) => {
+              const span = FEATURE_SPANS[index % FEATURE_SPANS.length];
+              return (
+                <div key={item.href} className={`sm:col-span-1 ${span.className}`}>
+                  <WorkCard item={item} feature={span.wide} />
+                </div>
+              );
+            })}
           </div>
         )}
 
