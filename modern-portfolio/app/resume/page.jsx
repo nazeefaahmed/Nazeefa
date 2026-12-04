@@ -1,7 +1,7 @@
 import { EMAIL, LOCATION, NAME, SOCIALS, TAGLINE_SHORT } from '../../lib/site';
 
 export const metadata = {
-  title: `Résumé · ${NAME}`,
+  title: `Resume · ${NAME}`,
   description: `${TAGLINE_SHORT} Experience at National Mortgage News, Science, NYC News Service and The Gauntlet.`,
 };
 
@@ -298,7 +298,7 @@ export default function Resume() {
   return (
     <main className="max-w-6xl mx-auto container-px pt-28 lg:pt-32 pb-24">
       <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-        <p className="kicker text-[13px] tracking-[0.12em]">Résumé</p>
+        <p className="kicker text-[13px] tracking-[0.12em]">Resume</p>
         <p className="meta ml-auto no-print">Print or save as PDF from your browser</p>
       </div>
 

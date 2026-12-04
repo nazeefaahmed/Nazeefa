@@ -53,7 +53,7 @@ function WorkCard({ item, feature = false }) {
         aria-hidden="true"
       />
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-4">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="kicker" style={{ '--flag': flag }}>
             {item.outlet}
@@ -64,28 +64,39 @@ function WorkCard({ item, feature = false }) {
         </div>
 
         <h3
-          className={`hed mt-2.5 transition-colors group-hover:text-brand ${
-            feature ? 'text-[clamp(22px,2.4vw,30px)]' : 'text-[20px]'
+          className={`hed mt-2 transition-colors group-hover:text-brand ${
+            feature ? 'text-[clamp(19px,2vw,25px)]' : 'text-[18px]'
           }`}
         >
           {item.title}
         </h3>
 
+        {/* The note collapses rather than fades. Animating grid rows from
+            0fr to 1fr takes its height with it, so a resting tile is only
+            as tall as its headline; fading alone would have left the gap
+            behind and the tiles as big as before. */}
         {item.note && (
-          <p
-            className={`text-soft mt-2 leading-relaxed ${
-              feature ? 'text-[15px] line-clamp-4' : 'text-sm line-clamp-3'
-            }`}
+          <div
+            className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200
+                       group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr]"
           >
-            {item.note}
-          </p>
+            <div className="overflow-hidden">
+              <p
+                className={`text-soft mt-2 leading-relaxed ${
+                  feature ? 'text-[14px]' : 'text-[13px]'
+                }`}
+              >
+                {item.note}
+              </p>
+            </div>
+          </div>
         )}
 
         <MediumGraphic medium={medium} seed={item.title} color={flag || 'var(--brand)'} />
 
         {/* Pinned to the foot so the dates line up across cards of
             different heights. */}
-        <div className="flex items-baseline gap-3 mt-auto pt-5">
+        <div className="flex items-baseline gap-3 mt-auto pt-4">
           <span className="meta">{formatDate(item.date)}</span>
           <span
             className="meta ml-auto text-ink transition-transform group-hover:translate-x-0.5"
@@ -338,6 +349,13 @@ export default function WorkBrowser() {
 
       </section>
 
+      {/* The catalogue gets its own chyron, so the tracks below read as a
+          second named section rather than as an unlabelled tail to the
+          selected work above. */}
+      <section className="max-w-6xl mx-auto container-px pt-16 lg:pt-20">
+        <SectionHead>Full catalog</SectionHead>
+      </section>
+
       {/* Alternating full-bleed bands. The page was one unbroken field of
           paper from the masthead to the footer, which is the other half of
           why it read as flat: nothing told the eye where one body of work
@@ -352,7 +370,11 @@ export default function WorkBrowser() {
           id={section.id}
           className={`scroll-mt-24 ${index % 2 === 1 ? 'band' : ''}`}
         >
-          <div className="max-w-6xl mx-auto container-px py-12 lg:py-14">
+          <div
+            className={`max-w-6xl mx-auto container-px pb-12 lg:pb-14 ${
+              index === 0 ? 'pt-8 lg:pt-9' : 'pt-12 lg:pt-14'
+            }`}
+          >
             <div className="lg:grid lg:grid-cols-[132px_1fr]">
               {/* Track header. Sits in its own gutter against a vertical
                   rule, the way a timeline names V1 or A1 down the left of

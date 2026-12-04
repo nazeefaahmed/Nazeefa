@@ -115,7 +115,7 @@ export default function About() {
         </div>
       </section>
 
-      <ContactSection links={[{ href: '/', label: 'See the work' }, { href: '/resume', label: 'Résumé' }]} />
+      <ContactSection links={[{ href: '/', label: 'See the work' }, { href: '/resume', label: 'Resume' }]} />
     </main>
   );
 }

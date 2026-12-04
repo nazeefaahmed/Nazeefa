@@ -20,7 +20,7 @@ function series(seed, count, min, range) {
   });
 }
 
-const STRIP = 'h-8 mt-3';
+const STRIP = 'h-7 mt-2.5';
 
 // Sound: amplitude over time.
 function Waveform({ seed, color }) {
@@ -46,7 +46,7 @@ function Filmstrip({ color }) {
   return (
     <div className={`flex flex-col justify-center gap-[2px] ${STRIP}`}>
       {row('3px')}
-      <div className="flex gap-[3px] h-[15px]">
+      <div className="flex gap-[3px] h-[13px]">
         {Array.from({ length: 6 }, (_, i) => (
           <span key={i} className="flex-1" style={{ background: color, opacity: 0.42 }} />
         ))}
@@ -80,7 +80,7 @@ function VerticalFrames({ color }) {
       {Array.from({ length: 8 }, (_, i) => (
         <span
           key={i}
-          className="h-[26px] w-[14px] border"
+          className="h-[22px] w-[12px] border"
           style={{ borderColor: color, opacity: 0.45 }}
         />
       ))}

@@ -31,31 +31,35 @@ export default function Hero() {
           because the two are different credentials and an editor reads the
           latter as a list of publications. Not links: sending a recruiter
           off-site from the first screen is the opposite of the point. */}
-      <div className="rule-t mt-10 pt-5">
-        <p className="meta uppercase tracking-[0.14em]">Work in</p>
-
-        {/* Sized to clear the seven names on one line at the container's
-            full width. Below that it wraps rather than overflowing, because
-            forcing a single line on a phone would just cut the list off. */}
-        {/* Masthead plates rather than a line of plain text. The reference
-            for this row is the "as seen in" logo strip every working
-            journalist's site carries; these are typographic plates rather
-            than the publishers' actual marks, which are trademarks and not
-            mine to redistribute. Swapping in real logo files later is a
-            change to this block alone. */}
-        <ul className="flex flex-wrap lg:flex-nowrap gap-2 mt-3">
-          {OUTLETS.map((outlet) => (
-            <li
-              key={outlet}
-              className="border border-rule bg-surface px-3 py-2
-                         font-display text-[clamp(11px,1.15vw,13.5px)] font-bold
-                         uppercase tracking-[0.04em] whitespace-nowrap leading-none"
+      {/* A crawl rather than a static row, the way the ticker runs under a
+          bulletin. The list is duplicated so the loop has no seam; the copy
+          is hidden from assistive tech so the names are not read out twice.
+          It sits above the rule, which now separates it from the work. */}
+      <div className="ticker mt-9 -mx-6 sm:-mx-8 md:-mx-12 lg:-mx-16">
+        <div className="ticker-track">
+          {[0, 1].map((copy) => (
+            <ul
+              key={copy}
+              className="flex shrink-0 items-center"
+              aria-hidden={copy === 1 ? 'true' : undefined}
             >
-              {outlet}
-            </li>
+              {OUTLETS.map((outlet) => (
+                <li
+                  key={outlet}
+                  className="ml-2 first:ml-0 border border-rule bg-surface px-3 py-2
+                             font-display text-[clamp(11px,1.15vw,13.5px)] font-bold
+                             uppercase tracking-[0.04em] whitespace-nowrap leading-none"
+                >
+                  {outlet}
+                </li>
+              ))}
+              <li className="w-2" aria-hidden="true" />
+            </ul>
           ))}
-        </ul>
+        </div>
       </div>
+
+      <div className="rule-t mt-7" />
 
       <HeroShowcase />
 

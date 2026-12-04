@@ -20,27 +20,34 @@
    decoration.
 --------------------------------------------------------------------------- */
 :root {
-  --paper: #F6F8FB;   /* cool newsprint, not cream */
-  --surface: #FFFFFF; /* raised bands and tiles */
-  --ink: #080B11;
-  --soft: #35425A;    /* secondary prose, darkened for contrast */
-  --muted: #566480;   /* dates, mono labels, darkened for contrast */
-  --rule: #CFD7E2;    /* hairlines */
+  /* Brand palette: #F9DBBD sand, #EA3546 red, #035E7B teal, #2B2118 bark,
+     #0D0628 midnight. Mapped onto the roles the site already had rather
+     than bolted on, so every surface picks them up at once.
 
-  --brand: #1240E8;      /* broadcast blue — bars, chyrons, active states */
-  --brand-ink: #FFFFFF;  /* text sitting on --brand or --ink */
-  --signal: #F0330F;     /* live / breaking — the one hot colour */
+     The ground moves from a cool newsprint to a warm near-white mixed down
+     from the sand, because a cool grey fought the warmth of the sand and
+     the bark and made both look like mistakes. */
+  --paper: #FDF8F3;
+  --surface: #FFFFFF;
+  --sand: #F9DBBD;    /* brand sand, used for the alternating bands */
+  --ink: #0D0628;     /* brand midnight */
+  --soft: #3C3330;    /* secondary prose, warmed toward the bark */
+  --muted: #6E6058;   /* dates and mono labels */
+  --rule: #E6D7C8;    /* hairlines, mixed from the sand */
 
-  --tile: #080B11;    /* behind video, always dark */
+  --brand: #035E7B;      /* brand teal: links, chyrons, active states */
+  --brand-ink: #FFFFFF;
+  --signal: #EA3546;     /* brand red: playhead, clip headers, live */
 
-  /* Section flags, saturated rather than greyed. These run at small sizes on
-     kickers and filter chips, so each still clears 4.5:1 on --paper; the
-     earlier set cleared it too but read as five shades of the same mud. */
-  --beat-housing: #1240E8;
-  --beat-economy: #00796B;
-  --beat-science: #7A1FC4;
-  --beat-politics: #CC1F12;
-  --beat-campus: #A35A00;
+  --tile: #2B2118;    /* brand bark, behind film and video */
+
+  /* Section flags. Two come straight from the palette; the rest are picked
+     to sit beside them and still clear 4.5:1 on the ground at 11px. */
+  --beat-housing: #035E7B;
+  --beat-economy: #1C6B50;
+  --beat-science: #5B3A8E;
+  --beat-politics: #C32639;
+  --beat-campus: #8A5220;
 
   --font-display: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-sans: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -51,22 +58,28 @@
 }
 
 .dark {
-  --paper: #080C13;
-  --surface: #131A25;
-  --ink: #F2F6FC;
-  --soft: #AEBCD2;
-  --muted: #8794AB;
-  --rule: #26303F;
+  /* Midnight is the ground here, which is what that colour is for. Body
+     text is warmed off pure white so it belongs to the same family as the
+     sand rather than glaring against it. */
+  --paper: #0D0628;
+  --surface: #171041;
+  --sand: #F9DBBD;
+  --ink: #F4EBE2;
+  --soft: #BCB2C6;
+  --muted: #8E85A0;
+  --rule: #2A2152;
 
-  --brand: #6E9CFF;      /* lifted so it still carries on dark stock */
-  --brand-ink: #080C13;
-  --signal: #FF6A42;
+  --brand: #5FB3D1;      /* teal lifted to carry on midnight */
+  --brand-ink: #0D0628;
+  --signal: #FF5A6B;     /* red lifted likewise */
 
-  --beat-housing: #6E9CFF;
-  --beat-economy: #2FD9B8;
-  --beat-science: #C49BFF;
-  --beat-politics: #FF8168;
-  --beat-campus: #F2B24A;
+  --tile: #2B2118;
+
+  --beat-housing: #5FB3D1;
+  --beat-economy: #43C79C;
+  --beat-science: #B695F5;
+  --beat-politics: #FF6E7D;
+  --beat-campus: #E2A765;
 
   color-scheme: dark;
 }
@@ -207,11 +220,57 @@
     border-bottom-color: var(--brand);
   }
 
+  /* The outlet crawl, built like the ticker under a news bulletin. The list
+     is rendered twice and the track slides exactly half its width, so the
+     second copy is in the first copy's place the moment the loop restarts
+     and the join never shows.
+
+     It stops on hover and on keyboard focus, so anyone trying to read or
+     tab a name is not chasing it across the screen. Motion is dropped
+     entirely for anyone who has asked for reduced motion: a permanent crawl
+     is precisely the ambient movement that setting exists to stop. */
+  .ticker {
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 3rem,
+      #000 calc(100% - 3rem),
+      transparent 100%
+    );
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-crawl 24s linear infinite;
+  }
+
+  .ticker:hover .ticker-track,
+  .ticker:focus-within .ticker-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes ticker-crawl {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+      animation: none;
+    }
+    .ticker {
+      overflow-x: auto;
+      mask-image: none;
+    }
+  }
+
   /* A raised band. The old page was one unbroken field of paper from top to
      bottom, which is most of why it read as flat; this gives the eye a floor
      change at the points where the content changes register. */
   .band {
-    background: var(--surface);
+    background: color-mix(in srgb, var(--sand) 38%, var(--paper));
     border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
   }

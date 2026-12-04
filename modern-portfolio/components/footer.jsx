@@ -15,7 +15,7 @@ const SECTIONS = [
 
 const PAGES = [
   { href: '/about', label: 'About' },
-  { href: '/resume', label: 'Résumé' },
+  { href: '/resume', label: 'Resume' },
 ];
 
 const ELSEWHERE = [...SOCIALS, { href: '/feed.xml', label: 'RSS' }];
