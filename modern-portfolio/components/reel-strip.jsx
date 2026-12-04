@@ -139,17 +139,23 @@ export default function ReelStrip() {
           const external = frame.href.startsWith('http');
 
           // Signed, so a frame knows whether the scrub is still coming at
-          // it or has already gone past. That sign is what turns a pop into
-          // a swipe: it rotates in from one side and away to the other.
+          // it or has already gone past.
           const offset = active < 0 ? 2 : active - (index + 0.5);
           const away = Math.min(1, Math.abs(offset));
-          const direction = Math.sign(offset);
 
           // Sharpened so the frame snaps forward over a short stretch of
           // scroll rather than easing across its neighbours. A linear
           // falloff had all four part-raised at once, which read as drift
           // instead of a swipe.
           const near = (1 - away) ** 2.2;
+
+          // The tilt belongs to the pass, not to the distance. Keying it to
+          // distance left every frame sitting at a permanent 26 degrees and
+          // dimmed before the animation had begun. This peaks midway in and
+          // midway out and is zero at both rest and the top of the swing,
+          // so the strip lies flat until the scrub arrives, tips through,
+          // and settles flat again.
+          const swing = offset * (1 - away);
 
           return (
             <a
@@ -161,17 +167,16 @@ export default function ReelStrip() {
                 transform: [
                   `translateZ(${near * 130}px)`,
                   `translateY(${near * -14}px)`,
-                  `rotateY(${direction * away * -26}deg)`,
+                  `rotateY(${swing * -104}deg)`,
                   `scale(${1 + near * 0.06})`,
                 ].join(' '),
-                filter: `brightness(${0.62 + near * 0.38})`,
                 zIndex: near > 0.4 ? 10 : 1,
               }}
               className="group relative shrink-0 w-[78vw] sm:w-[46vw] lg:w-auto lg:flex-1 aspect-video
                          [transform-style:preserve-3d] will-change-transform
-                         transition-[transform,filter] duration-75 ease-linear
+                         transition-transform duration-75 ease-linear
                          focus-visible:outline-offset-[-3px]
-                         motion-reduce:!transform-none motion-reduce:!filter-none"
+                         motion-reduce:!transform-none"
             >
               <Image
                 src={frame.src}
