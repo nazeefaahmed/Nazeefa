@@ -1,6 +1,9 @@
 import SectionHead from '../../components/section-head';
 import ContactSection from '../../components/contact-section';
-import Image from 'next/image';
+import MediaEmbed from '../../components/media-embed';
+import { embedUrlFor } from '../../lib/work';
+
+const ABOUT_CLIP = 'https://www.instagram.com/p/DgIpuKqPFgp/';
 
 export const metadata = {
   title: 'About · Nazeefa Ahmed',
@@ -49,7 +52,7 @@ export default function About() {
         New York City.
       </h1>
 
-      <div className="grid lg:grid-cols-[1fr_320px] lg:gap-14 mt-10">
+      <div className="grid lg:grid-cols-[1fr_340px] lg:gap-14 mt-10">
         <div className="max-w-[33em]">
           <p className="text-[17px] leading-[1.65] text-soft">
             My beat is the economy, and I aim to tell stories about it in ways a person
@@ -63,7 +66,7 @@ export default function About() {
             I got here from science, reading biology papers and solving probability
             problems. I also spent a summer doing research at the Snyder Institute for
             Chronic Diseases. What I worked out slowly was that the part I loved the most
-            was explaining the work to someone who had not been in the room. So I edited
+            was explaining the work to someone who had not been in the room. So I ran
             the campus paper instead, and then went to Washington DC to write about
             research for Science.
           </p>
@@ -75,17 +78,14 @@ export default function About() {
           </p>
         </div>
 
+        {/* Her own introduction, in the medium she works in. A still
+            headshot said less here than thirty seconds of her presenting
+            does, on a page whose whole claim is that she is multimedia. */}
         <div className="mt-10 lg:mt-0">
-          <div className="relative aspect-[3/4] overflow-hidden border border-rule">
-            <Image
-              src="/nazeefa-headshot.jpg"
-              alt="Nazeefa Ahmed"
-              fill
-              sizes="(max-width: 1024px) 100vw, 320px"
-              className="object-cover object-top"
-              priority
-            />
-          </div>
+          <MediaEmbed
+            src={embedUrlFor(ABOUT_CLIP)}
+            title="About me, a short introduction from Nazeefa Ahmed"
+          />
         </div>
       </div>
 
