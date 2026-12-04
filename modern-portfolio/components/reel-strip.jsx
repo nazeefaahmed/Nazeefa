@@ -52,7 +52,18 @@ function Perforations() {
 
 export default function ReelStrip() {
   return (
-    <section className="bg-tile mt-16" aria-label="Frames from the showreel">
+    <section className="mt-16" aria-labelledby="reel-heading">
+      <div className="max-w-6xl mx-auto container-px pb-6">
+        <h2
+          id="reel-heading"
+          className="font-display font-black
+                     text-[clamp(24px,3.4vw,40px)] leading-[1.05] tracking-[-0.025em]"
+        >
+          I make videos about the economy
+        </h2>
+      </div>
+
+      <div className="bg-tile">
       <Perforations />
 
       <div className="flex gap-2 px-3 overflow-x-auto">
@@ -93,6 +104,7 @@ export default function ReelStrip() {
       </div>
 
       <Perforations />
+      </div>
     </section>
   );
 }
