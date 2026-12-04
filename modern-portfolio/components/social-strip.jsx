@@ -98,12 +98,16 @@ export default function SocialStrip() {
           the way a width-driven one would. */}
       <div className="flex gap-2 justify-start lg:justify-center px-3 sm:px-10 lg:px-16 py-8
                       overflow-x-auto lg:overflow-visible [perspective:1150px]">
+        {/* aria-label is set outright because the outlet and title are two
+            block spans, and the accessible name computation runs them
+            together into one unreadable word. */}
         {FRAMES.map((frame, index) => (
           <a
             key={frame.src}
             href={frame.href}
             target="_blank"
             rel="noopener"
+            aria-label={`${frame.label}, ${frame.outlet}`}
             style={frameTransform(active, index, { lift: 105, rise: 10, turn: 96, grow: 0.05 })}
             className="group relative shrink-0 w-[58vw] sm:w-[34vw] lg:w-auto lg:h-[44vh] lg:max-h-[420px]
                        aspect-[9/16]
