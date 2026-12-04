@@ -72,9 +72,9 @@ export default function SocialStrip() {
           className="font-display font-black
                      text-[clamp(24px,3.4vw,40px)] leading-[1.05] tracking-[-0.025em]"
         >
-          I report on faith, food and festivals in New York{' '}
+          and a whole lot else
           <span
-            className="inline-block text-signal motion-reduce:!opacity-100 motion-reduce:!transform-none"
+            className="block text-signal motion-reduce:!opacity-100 motion-reduce:!transform-none"
             style={{
               opacity: tailIn,
               transform: `translateY(${(1 - tailIn) * 14}px)`,
@@ -92,7 +92,7 @@ export default function SocialStrip() {
       {/* Height is tied to the viewport rather than the column width, so a
           tall 9:16 frame cannot outgrow the pinned band on a short screen
           the way a width-driven one would. */}
-      <div className="flex gap-2 justify-start lg:justify-center px-3 sm:px-10 lg:px-16 py-8
+      <div className="flex gap-2 justify-start lg:justify-center px-3 sm:px-10 lg:px-16 py-4
                       overflow-x-auto lg:overflow-visible [perspective:1150px]">
         {/* aria-label is set outright because the outlet and title are two
             block spans, and the accessible name computation runs them

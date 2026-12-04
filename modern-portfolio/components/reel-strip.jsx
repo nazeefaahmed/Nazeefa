@@ -44,11 +44,7 @@ const FRAMES = [
 ];
 
 export default function ReelStrip() {
-  const [trackRef, active, pinned, progress] = useScrubbedFrames(FRAMES.length);
-
-  // The line lands once the frames have had their turn, so the sentence
-  // finishes as the sequence does rather than giving away its own ending.
-  const tailIn = pinned ? Math.min(1, Math.max(0, (progress - 0.62) / 0.22)) : 1;
+  const [trackRef, active, pinned] = useScrubbedFrames(FRAMES.length);
 
   return (
     <section className="mt-16" aria-labelledby="reel-heading">
@@ -66,24 +62,14 @@ export default function ReelStrip() {
           className="font-display font-black
                      text-[clamp(24px,3.4vw,40px)] leading-[1.05] tracking-[-0.025em]"
         >
-          I make videos about the economy{' '}
-          <span
-            className="inline-block text-signal motion-reduce:!opacity-100 motion-reduce:!transform-none"
-            style={{
-              opacity: tailIn,
-              transform: `translateY(${(1 - tailIn) * 14}px)`,
-              filter: `blur(${(1 - tailIn) * 5}px)`,
-            }}
-          >
-            and a whole lot else.
-          </span>
+          I make videos about the economy
         </h2>
       </div>
 
       <div className="bg-tile">
       <Perforations />
 
-      <div className="flex gap-2 px-3 sm:px-10 lg:px-16 py-10 overflow-x-auto lg:overflow-visible [perspective:1150px]">
+      <div className="flex gap-2 px-3 sm:px-10 lg:px-16 py-5 overflow-x-auto lg:overflow-visible [perspective:1150px]">
         {FRAMES.map((frame, index) => {
           const external = frame.href.startsWith('http');
 
