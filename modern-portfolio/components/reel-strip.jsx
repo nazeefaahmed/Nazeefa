@@ -1,3 +1,6 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
 // Frames lifted from the showreel, run full bleed as a filmstrip.
@@ -40,6 +43,54 @@ const FRAMES = [
   },
 ];
 
+// Scroll progress across the strip, mapped so the four frames come forward
+// one after another rather than all at once.
+//
+// They sit in a row, so scrolling vertically passes all four at the same
+// moment; a naive distance-from-centre effect would pop the lot together.
+// Instead the section's own progress through the viewport is stretched over
+// the frame count, which makes scrolling feel like scrubbing the strip.
+function useScrubbedFrames(count) {
+  const ref = useRef(null);
+  const frame = useRef(0);
+  const [active, setActive] = useState(-1);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const read = () => {
+      frame.current = 0;
+      const el = ref.current;
+      if (!el) return;
+
+      const rect = el.getBoundingClientRect();
+      // 0 as the strip reaches the bottom of the viewport, 1 as it leaves
+      // the top. Guarded so a strip taller than the viewport still spans
+      // the whole range.
+      const span = window.innerHeight + rect.height;
+      const travelled = window.innerHeight - rect.top;
+      const progress = Math.min(1, Math.max(0, travelled / span));
+
+      setActive(progress * count);
+    };
+
+    const onScroll = () => {
+      if (!frame.current) frame.current = requestAnimationFrame(read);
+    };
+
+    read();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame.current) cancelAnimationFrame(frame.current);
+    };
+  }, [count]);
+
+  return [ref, active];
+}
+
 function Perforations() {
   return (
     <div className="flex gap-2 px-3 py-[5px]" aria-hidden="true">
@@ -51,6 +102,8 @@ function Perforations() {
 }
 
 export default function ReelStrip() {
+  const [stripRef, active] = useScrubbedFrames(FRAMES.length);
+
   return (
     <section className="mt-16" aria-labelledby="reel-heading">
       <div className="max-w-6xl mx-auto container-px pb-6">
@@ -66,9 +119,25 @@ export default function ReelStrip() {
       <div className="bg-tile">
       <Perforations />
 
-      <div className="flex gap-2 px-3 overflow-x-auto">
-        {FRAMES.map((frame) => {
+      <div
+        ref={stripRef}
+        className="flex gap-2 px-3 py-10 overflow-x-auto lg:overflow-visible [perspective:820px]"
+      >
+        {FRAMES.map((frame, index) => {
           const external = frame.href.startsWith('http');
+
+          // Signed, so a frame knows whether the scrub is still coming at
+          // it or has already gone past. That sign is what turns a pop into
+          // a swipe: it rotates in from one side and away to the other.
+          const offset = active < 0 ? 2 : active - (index + 0.5);
+          const away = Math.min(1, Math.abs(offset));
+          const direction = Math.sign(offset);
+
+          // Sharpened so the frame snaps forward over a short stretch of
+          // scroll rather than easing across its neighbours. A linear
+          // falloff had all four part-raised at once, which read as drift
+          // instead of a swipe.
+          const near = (1 - away) ** 2.2;
 
           return (
             <a
@@ -76,8 +145,21 @@ export default function ReelStrip() {
               href={frame.href}
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener' : undefined}
+              style={{
+                transform: [
+                  `translateZ(${near * 190}px)`,
+                  `translateY(${near * -14}px)`,
+                  `rotateY(${direction * away * -30}deg)`,
+                  `scale(${1 + near * 0.06})`,
+                ].join(' '),
+                filter: `brightness(${0.62 + near * 0.38})`,
+                zIndex: near > 0.4 ? 10 : 1,
+              }}
               className="group relative shrink-0 w-[78vw] sm:w-[46vw] lg:w-auto lg:flex-1 aspect-video
-                         focus-visible:outline-offset-[-3px]"
+                         [transform-style:preserve-3d] will-change-transform
+                         transition-[transform,filter] duration-75 ease-linear
+                         focus-visible:outline-offset-[-3px]
+                         motion-reduce:!transform-none motion-reduce:!filter-none"
             >
               <Image
                 src={frame.src}
