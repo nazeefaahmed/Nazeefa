@@ -278,6 +278,14 @@ export default function WorkBrowser() {
   return (
     <>
       <section className="max-w-6xl mx-auto container-px pt-20 lg:pt-24" id="work">
+        {/* The bridge out of the two showreel bands. They are a showcase;
+            everything from here down is the catalogue, so this line says so
+            and points at the two filters that make it navigable. */}
+        <p className="hed text-[clamp(18px,2.1vw,24px)] text-soft max-w-[34em] mb-7">
+          Explore the rest of my work below. Filter by topic or medium, or
+          scroll the full catalog.
+        </p>
+
         <SectionHead>Selected work</SectionHead>
 
         <div className="mt-5 space-y-2.5">
