@@ -805,8 +805,10 @@ export const WORK = [
     title: 'ScienceAdviser: To eat or not to eat, why nutrition research often contradicts itself',
     outlet: 'Science · ScienceAdviser',
     date: '2025-08-19',
-    // TODO: needs the article's own URL. Points at her author index for now.
-    href: 'https://www.science.org/content/author/nazeefa-ahmed',
+    // Her item sits inside this issue rather than at its head: ScienceAdviser
+    // is a newsletter and the Mucinex line is the issue's lead, further up
+    // the same page.
+    href: 'https://www.science.org/content/article/scienceadviser-move-aside-mucinex-robots-can-clear-sinus-mucus',
     kind: 'science',
     beats: ['science'],
     format: 'Newsletter',
