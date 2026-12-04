@@ -15,18 +15,18 @@ import { useScrubbedFrames, frameTransform, Perforations } from './strip-scrub';
 // a real frame of the video it links to rather than a stand-in.
 const FRAMES = [
   {
+    src: '/social/election-walk.jpg',
+    alt: 'Nazeefa Ahmed reporting to camera on a tree-lined Manhattan path under a title card reading Manhattan walk, NYC election',
+    label: 'Asking New Yorkers what matters in this election',
+    outlet: '@nazreports',
+    href: 'https://www.instagram.com/p/DQkkqUbAIrt/',
+  },
+  {
     src: '/social/muslims-nyc.jpg',
     alt: 'Nazeefa Ahmed reporting to camera under a title card reading Muslims of New York',
     label: 'Muslims of New York',
     outlet: '@nazreports',
     href: 'https://www.instagram.com/p/DQqVINHgARc/',
-  },
-  {
-    src: '/social/mamdani.jpg',
-    alt: 'A crowd at a watch party facing a projection screen',
-    label: 'Muslims react to Mamdani addressing Islamophobia',
-    outlet: '@nazreports',
-    href: 'https://www.instagram.com/p/DQqWLTAgDrP/',
   },
   {
     src: '/social/thanksgiving.jpg',
@@ -84,10 +84,6 @@ export default function SocialStrip() {
             and I shoot and cut it myself.
           </span>
         </h2>
-
-        <p className="meta mt-3">
-          Vertical video for {'@'}nazreports and International House
-        </p>
       </div>
 
       <div className="bg-tile">

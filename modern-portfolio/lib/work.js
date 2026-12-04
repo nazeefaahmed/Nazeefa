@@ -828,6 +828,16 @@ export const WORK = [
   },
 
   {
+    title: 'Asking New Yorkers what matters in this election',
+    outlet: '@nazreports',
+    date: '2025-11-02',
+    href: 'https://www.instagram.com/p/DQkkqUbAIrt/',
+    kind: 'explainers',
+    beats: ['politics'],
+    format: 'Vertical video',
+    note: 'Street vox pop walking Manhattan ahead of the mayoral election.',
+  },
+  {
     title: 'Local newscast: the New York City election',
     outlet: '@nazreports',
     date: '2025-11-03',
