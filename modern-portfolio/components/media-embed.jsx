@@ -49,6 +49,14 @@ function useElementWidth() {
 // collapsing the tile and shifting the rest of the page when it arrives.
 const IG_FALLBACK_HEIGHT_PX = 640;
 
+// Instagram's embed ends with a "Add a comment…" row that invites a visitor
+// to post on her account from the middle of a portfolio. It is a fixed
+// height UI row rather than part of the media, so trimming a constant off
+// the bottom removes it without the aspect-ratio guesswork that made an
+// earlier attempt at cropping slice the chyrons off news clips. Measured
+// against the live embed at 46px including its separator.
+const IG_COMMENT_ROW_PX = 46;
+
 function InstagramFrame({ src, title }) {
   const iframeRef = useRef(null);
   const [frameHeight, setFrameHeight] = useState(null);
@@ -85,15 +93,20 @@ function InstagramFrame({ src, title }) {
 
   const measured = frameHeight ?? IG_FALLBACK_HEIGHT_PX;
 
+  // The tile is shorter than the frame, so the last row falls outside it and
+  // is clipped by the tile's overflow. The iframe itself keeps its full
+  // height; squashing it would compress the video instead.
+  const visible = Math.max(120, measured - IG_COMMENT_ROW_PX);
+
   return (
-    <Tile style={{ height: `${measured}px` }}>
+    <Tile style={{ height: `${visible}px` }}>
       <iframe
         ref={iframeRef}
         src={src}
         title={title}
         scrolling="no"
-        className="absolute inset-0 w-full h-full border-0 transition-opacity duration-300"
-        style={{ opacity: frameHeight || timedOut ? 1 : 0 }}
+        className="absolute left-0 top-0 w-full border-0 transition-opacity duration-300"
+        style={{ height: `${measured}px`, opacity: frameHeight || timedOut ? 1 : 0 }}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen
       />

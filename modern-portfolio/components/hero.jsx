@@ -10,32 +10,33 @@ import { GREETING, GREETING_SUB } from '../lib/site';
 // sentence broken across two sizes.
 export default function Hero() {
   return (
-    <header className="max-w-6xl mx-auto container-px pt-20 lg:pt-24">
-      {/* The location super and its tally light are gone: the line below now
-          says New York City, and stating it twice in three lines was the
-          clumsiest thing on the page. The headshot that sat to the right of
-          this is gone too; it still runs on /about. */}
-      <h1
-        className="font-display font-black
-                   text-[clamp(38px,7.4vw,84px)] leading-[1.02] tracking-[-0.035em]"
-      >
-        {GREETING}
-      </h1>
+    <>
+      <header className="max-w-6xl mx-auto container-px pt-20 lg:pt-24 pb-9">
+        {/* The location super and its tally light are gone: the line below
+            now says New York City, and stating it twice in three lines was
+            the clumsiest thing on the page. The headshot that sat to the
+            right of this is gone too; it still runs on /about. */}
+        <h1
+          className="font-display font-black
+                     text-[clamp(38px,7.4vw,84px)] leading-[1.02] tracking-[-0.035em]"
+        >
+          {GREETING}
+        </h1>
 
-      <p className="font-serif text-[clamp(19px,2.3vw,30px)] text-soft mt-3 max-w-[22em] leading-[1.3]">
-        {GREETING_SUB}
-      </p>
+        <p className="font-serif text-[clamp(19px,2.3vw,30px)] text-soft mt-3 max-w-[22em] leading-[1.3]">
+          {GREETING_SUB}
+        </p>
+      </header>
 
-      {/* Newsrooms she has bylines in, then the organisations she produces
-          for. Headed "bylines and clients" rather than "work has appeared in"
-          because the two are different credentials and an editor reads the
-          latter as a list of publications. Not links: sending a recruiter
-          off-site from the first screen is the opposite of the point. */}
-      {/* A crawl rather than a static row, the way the ticker runs under a
-          bulletin. The list is duplicated so the loop has no seam; the copy
-          is hidden from assistive tech so the names are not read out twice.
-          It sits above the rule, which now separates it from the work. */}
-      <div className="ticker mt-9 -mx-6 sm:-mx-8 md:-mx-12 lg:-mx-16">
+      {/* The crawl, run full bleed on midnight. It was white plates on a
+          near-white ground, which is the one thing a news ticker never is:
+          the band under a bulletin is dark, and the colour was only
+          appearing at the very bottom of the page.
+
+          Sitting outside the container rather than breaking out of it with
+          negative margins, so it reaches the viewport edge without the
+          scrollbar arithmetic that trick needs. */}
+      <div className="on-midnight ticker py-2">
         <div className="ticker-track">
           {[0, 1].map((copy) => (
             <ul
@@ -46,23 +47,24 @@ export default function Hero() {
               {OUTLETS.map((outlet) => (
                 <li
                   key={outlet}
-                  className="ml-2 first:ml-0 border border-rule bg-surface px-3 py-2
-                             font-display text-[clamp(11px,1.15vw,13.5px)] font-bold
-                             uppercase tracking-[0.04em] whitespace-nowrap leading-none"
+                  className="flex items-center font-display text-[clamp(11px,1.1vw,13px)]
+                             font-bold uppercase tracking-[0.08em] whitespace-nowrap leading-none"
                 >
                   {outlet}
+                  <span
+                    className="mx-5 h-[5px] w-[5px] shrink-0 bg-signal"
+                    aria-hidden="true"
+                  />
                 </li>
               ))}
-              <li className="w-2" aria-hidden="true" />
             </ul>
           ))}
         </div>
       </div>
 
-      <div className="rule-t mt-7" />
-
-      <HeroShowcase />
-
-    </header>
+      <div className="max-w-6xl mx-auto container-px pt-10">
+        <HeroShowcase />
+      </div>
+    </>
   );
 }

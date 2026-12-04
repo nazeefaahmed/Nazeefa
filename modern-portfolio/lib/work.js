@@ -802,10 +802,11 @@ export const WORK = [
     format: 'Newsletter',
   },
   {
-    title: 'ScienceAdviser: Move aside Mucinex — robots can clear sinus mucus',
+    title: 'ScienceAdviser: To eat or not to eat, why nutrition research often contradicts itself',
     outlet: 'Science · ScienceAdviser',
     date: '2025-08-19',
-    href: 'https://www.science.org/content/article/scienceadviser-move-aside-mucinex-robots-can-clear-sinus-mucus',
+    // TODO: needs the article's own URL. Points at her author index for now.
+    href: 'https://www.science.org/content/author/nazeefa-ahmed',
     kind: 'science',
     beats: ['science'],
     format: 'Newsletter',
@@ -965,7 +966,7 @@ export const WORK = [
     href: 'https://thegauntlet.ca/parting-shots-from-outgoing-eic-nazeefa-ahmed-2/',
     kind: 'leadership',
     beats: ['campus'],
-    note: 'Three years, and what the newsroom taught her.',
+    note: 'Three years and what the newsroom taught me.',
   },
   {
     title: 'January 2025 print edition',
@@ -984,8 +985,9 @@ export const WORK = [
 // than duplicated, so the title, outlet and date still come from the single
 // catalogue record below and cannot drift from it.
 export const SHOWCASE_HREFS = [
-  'https://www.tiktok.com/@sciencemagazine/video/7537326976789400862',
+  // Instagram either side, the Science TikTok in the middle.
   'https://www.instagram.com/p/DYP2xGqvi2c/',
+  'https://www.tiktok.com/@sciencemagazine/video/7537326976789400862',
   'https://www.instagram.com/p/DQmqLeIDlrr/',
 ];
 
