@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { useScrubbedFrames, frameTransform, Perforations } from './strip-scrub';
 
 // Frames lifted from the showreel, run full bleed as a filmstrip.
 //
@@ -43,73 +43,12 @@ const FRAMES = [
   },
 ];
 
-// Scroll progress across the strip, mapped so the four frames come forward
-// one after another rather than all at once.
-//
-// They sit in a row, so scrolling vertically passes all four at the same
-// moment; a naive distance-from-centre effect would pop the lot together.
-// Instead the section's own progress through the viewport is stretched over
-// the frame count, which makes scrolling feel like scrubbing the strip.
-function useScrubbedFrames(count) {
-  const ref = useRef(null);
-  const frame = useRef(0);
-  const [active, setActive] = useState(-1);
-  const [pinned, setPinned] = useState(true);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // No pinning either: the tall track exists only to buy scroll for the
-      // animation, and without the animation it is just dead space.
-      setPinned(false);
-      return;
-    }
-
-    const read = () => {
-      frame.current = 0;
-      const el = ref.current;
-      if (!el) return;
-
-      const rect = el.getBoundingClientRect();
-      // How far through the track we are. The track is taller than the
-      // viewport by design; that surplus is the scroll the band stays
-      // pinned for.
-      const travel = Math.max(1, rect.height - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, -rect.top / travel));
-
-      // Swept half a frame wide at each end so the first frame starts flat
-      // and the last one finishes flat rather than snapping at the edges.
-      setActive(progress * (count + 1) - 0.5);
-    };
-
-    const onScroll = () => {
-      if (!frame.current) frame.current = requestAnimationFrame(read);
-    };
-
-    read();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame.current) cancelAnimationFrame(frame.current);
-    };
-  }, [count]);
-
-  return [ref, active, pinned];
-}
-
-function Perforations() {
-  return (
-    <div className="flex gap-2 px-3 py-[5px]" aria-hidden="true">
-      {Array.from({ length: 56 }, (_, i) => (
-        <span key={i} className="flex-1 h-[5px] bg-paper/25" />
-      ))}
-    </div>
-  );
-}
-
 export default function ReelStrip() {
-  const [trackRef, active, pinned] = useScrubbedFrames(FRAMES.length);
+  const [trackRef, active, pinned, progress] = useScrubbedFrames(FRAMES.length);
+
+  // The line lands once the frames have had their turn, so the sentence
+  // finishes as the sequence does rather than giving away its own ending.
+  const tailIn = pinned ? Math.min(1, Math.max(0, (progress - 0.62) / 0.22)) : 1;
 
   return (
     <section className="mt-16" aria-labelledby="reel-heading">
@@ -127,7 +66,17 @@ export default function ReelStrip() {
           className="font-display font-black
                      text-[clamp(24px,3.4vw,40px)] leading-[1.05] tracking-[-0.025em]"
         >
-          I make videos about the economy
+          I make videos about the economy{' '}
+          <span
+            className="inline-block text-signal motion-reduce:!opacity-100 motion-reduce:!transform-none"
+            style={{
+              opacity: tailIn,
+              transform: `translateY(${(1 - tailIn) * 14}px)`,
+              filter: `blur(${(1 - tailIn) * 5}px)`,
+            }}
+          >
+            and a whole lot else.
+          </span>
         </h2>
       </div>
 
@@ -138,40 +87,13 @@ export default function ReelStrip() {
         {FRAMES.map((frame, index) => {
           const external = frame.href.startsWith('http');
 
-          // Signed, so a frame knows whether the scrub is still coming at
-          // it or has already gone past.
-          const offset = active < 0 ? 2 : active - (index + 0.5);
-          const away = Math.min(1, Math.abs(offset));
-
-          // Sharpened so the frame snaps forward over a short stretch of
-          // scroll rather than easing across its neighbours. A linear
-          // falloff had all four part-raised at once, which read as drift
-          // instead of a swipe.
-          const near = (1 - away) ** 2.2;
-
-          // The tilt belongs to the pass, not to the distance. Keying it to
-          // distance left every frame sitting at a permanent 26 degrees and
-          // dimmed before the animation had begun. This peaks midway in and
-          // midway out and is zero at both rest and the top of the swing,
-          // so the strip lies flat until the scrub arrives, tips through,
-          // and settles flat again.
-          const swing = offset * (1 - away);
-
           return (
             <a
               key={frame.src}
               href={frame.href}
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener' : undefined}
-              style={{
-                transform: [
-                  `translateZ(${near * 130}px)`,
-                  `translateY(${near * -14}px)`,
-                  `rotateY(${swing * -104}deg)`,
-                  `scale(${1 + near * 0.06})`,
-                ].join(' '),
-                zIndex: near > 0.4 ? 10 : 1,
-              }}
+              style={frameTransform(active, index)}
               className="group relative shrink-0 w-[78vw] sm:w-[46vw] lg:w-auto lg:flex-1 aspect-video
                          [transform-style:preserve-3d] will-change-transform
                          transition-transform duration-75 ease-linear
