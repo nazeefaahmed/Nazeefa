@@ -266,11 +266,43 @@
     }
   }
 
+  /* A midnight surface that re-points the palette tokens at their dark
+     values, so everything inside it, rules and muted labels included, is
+     correct without a single dark: twin. Used for the footer in both
+     themes, which gives the page a proper close on a brand colour rather
+     than trailing off on paper. */
+  .on-midnight {
+    background: #0D0628;
+    --paper: #0D0628;
+    --surface: #171041;
+    --ink: #F4EBE2;
+    --soft: #BCB2C6;
+    --muted: #9D93AE;
+    --rule: #332A5E;
+    --brand: #7FC4DE;
+    --signal: #FF5A6B;
+    color: var(--ink);
+  }
+
+  /* The sand at full strength, for the contact block. Paper, then sand,
+     then midnight gives the foot of the page a sequence instead of one
+     flat run to the bottom. */
+  .on-sand {
+    background: var(--sand);
+    --paper: #F9DBBD;
+    --surface: #FFF4E7;
+    --ink: #2B2118;
+    --soft: #4A3A2C;
+    --muted: #6E5A46;
+    --rule: #E2C2A0;
+    color: var(--ink);
+  }
+
   /* A raised band. The old page was one unbroken field of paper from top to
      bottom, which is most of why it read as flat; this gives the eye a floor
      change at the points where the content changes register. */
   .band {
-    background: color-mix(in srgb, var(--sand) 38%, var(--paper));
+    background: color-mix(in srgb, var(--sand) 72%, var(--paper));
     border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
   }

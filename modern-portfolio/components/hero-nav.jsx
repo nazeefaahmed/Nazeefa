@@ -36,7 +36,7 @@ function SkipToStart() {
       aria-label="Back to the start"
       title="Back to the start"
       className="group relative shrink-0 border border-rule bg-surface transition-colors
-                 hover:border-ink hover:z-10"
+                 hover:border-brand hover:z-10"
     >
       <span className="block h-[3px] bg-signal" aria-hidden="true" />
       <span className="flex items-center justify-center px-3.5 py-2 transition-colors group-hover:text-brand">
@@ -62,7 +62,7 @@ export default function HeroNav() {
           key={link.href}
           href={link.href}
           className={`group relative shrink-0 border border-rule bg-surface transition-colors
-                      hover:border-ink hover:z-10 -ml-px`}
+                      hover:border-brand hover:z-10 -ml-px`}
         >
           <span className="block h-[3px] bg-signal" aria-hidden="true" />
           <span

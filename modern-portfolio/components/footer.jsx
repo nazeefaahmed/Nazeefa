@@ -50,7 +50,7 @@ function Column({ title, links }) {
 
 export default function Footer() {
   return (
-    <footer className="no-print border-t border-rule">
+    <footer className="no-print on-midnight">
       <div className="max-w-6xl mx-auto container-px py-12">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>

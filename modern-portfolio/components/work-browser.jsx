@@ -45,7 +45,7 @@ function WorkCard({ item, feature = false }) {
       target="_blank"
       rel="noopener"
       className="group flex h-full flex-col border border-rule bg-surface
-                 transition-colors hover:border-ink"
+                 transition-colors hover:border-brand"
     >
       <span
         className="block h-[5px] shrink-0"

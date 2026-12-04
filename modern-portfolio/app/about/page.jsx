@@ -10,6 +10,10 @@ export const metadata = {
 
 const RECOGNITION = [
   {
+    what: 'Dow Jones News Fund',
+    who: 'Business Reporting Program',
+  },
+  {
     what: 'A-Mark Journalism Master’s Scholarship',
     who: 'A-Mark Foundation',
   },
@@ -29,8 +33,8 @@ const RECOGNITION = [
     who: 'Scholarship recipient',
   },
   {
-    what: 'First place, poster presentation',
-    who: 'Snyder Institute Summer Student Research Day',
+    what: 'Snyder Institute Summer Student Research Day Winner',
+    who: 'First place, poster presentation',
     when: '2024',
   },
 ];

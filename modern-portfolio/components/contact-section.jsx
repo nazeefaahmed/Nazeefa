@@ -14,8 +14,9 @@ export default function ContactSection({ links = [], className = '' }) {
   return (
     <section
       id="contact"
-      className={`max-w-6xl mx-auto container-px mt-16 pt-16 pb-16 border-t border-ink ${className}`}
+      className={`on-sand mt-16 ${className}`}
     >
+      <div className="max-w-6xl mx-auto container-px py-16">
       <p className="meta uppercase tracking-[0.14em]">Contact</p>
 
       <h2 className="font-serif text-display-md font-medium mt-4 max-w-[18em]">
@@ -47,6 +48,7 @@ export default function ContactSection({ links = [], className = '' }) {
         ))}
 
         {showCopied && <span className="meta animate-fade-in">Email copied</span>}
+      </div>
       </div>
     </section>
   );
