@@ -54,9 +54,15 @@ function useScrubbedFrames(count) {
   const ref = useRef(null);
   const frame = useRef(0);
   const [active, setActive] = useState(-1);
+  const [pinned, setPinned] = useState(true);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // No pinning either: the tall track exists only to buy scroll for the
+      // animation, and without the animation it is just dead space.
+      setPinned(false);
+      return;
+    }
 
     const read = () => {
       frame.current = 0;
@@ -64,14 +70,15 @@ function useScrubbedFrames(count) {
       if (!el) return;
 
       const rect = el.getBoundingClientRect();
-      // 0 as the strip reaches the bottom of the viewport, 1 as it leaves
-      // the top. Guarded so a strip taller than the viewport still spans
-      // the whole range.
-      const span = window.innerHeight + rect.height;
-      const travelled = window.innerHeight - rect.top;
-      const progress = Math.min(1, Math.max(0, travelled / span));
+      // How far through the track we are. The track is taller than the
+      // viewport by design; that surplus is the scroll the band stays
+      // pinned for.
+      const travel = Math.max(1, rect.height - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, -rect.top / travel));
 
-      setActive(progress * count);
+      // Swept half a frame wide at each end so the first frame starts flat
+      // and the last one finishes flat rather than snapping at the edges.
+      setActive(progress * (count + 1) - 0.5);
     };
 
     const onScroll = () => {
@@ -88,7 +95,7 @@ function useScrubbedFrames(count) {
     };
   }, [count]);
 
-  return [ref, active];
+  return [ref, active, pinned];
 }
 
 function Perforations() {
@@ -102,10 +109,18 @@ function Perforations() {
 }
 
 export default function ReelStrip() {
-  const [stripRef, active] = useScrubbedFrames(FRAMES.length);
+  const [trackRef, active, pinned] = useScrubbedFrames(FRAMES.length);
 
   return (
     <section className="mt-16" aria-labelledby="reel-heading">
+      {/* Heading and band are pinned together inside a track taller than
+          the viewport, so both hold still on screen while the surplus
+          scroll plays the frames through. They release when the track runs
+          out. The heading sits inside the sticky block rather than above
+          it, otherwise it scrolls away and leaves the strip unlabelled for
+          the length of the animation. */}
+      <div ref={trackRef} className={pinned ? 'relative h-[260vh]' : 'relative'}>
+      <div className={pinned ? 'sticky top-[14vh]' : ''}>
       <div className="max-w-6xl mx-auto container-px pb-6">
         <h2
           id="reel-heading"
@@ -119,10 +134,7 @@ export default function ReelStrip() {
       <div className="bg-tile">
       <Perforations />
 
-      <div
-        ref={stripRef}
-        className="flex gap-2 px-3 py-10 overflow-x-auto lg:overflow-visible [perspective:820px]"
-      >
+      <div className="flex gap-2 px-3 sm:px-10 lg:px-16 py-10 overflow-x-auto lg:overflow-visible [perspective:1150px]">
         {FRAMES.map((frame, index) => {
           const external = frame.href.startsWith('http');
 
@@ -147,9 +159,9 @@ export default function ReelStrip() {
               rel={external ? 'noopener' : undefined}
               style={{
                 transform: [
-                  `translateZ(${near * 190}px)`,
+                  `translateZ(${near * 130}px)`,
                   `translateY(${near * -14}px)`,
-                  `rotateY(${direction * away * -30}deg)`,
+                  `rotateY(${direction * away * -26}deg)`,
                   `scale(${1 + near * 0.06})`,
                 ].join(' '),
                 filter: `brightness(${0.62 + near * 0.38})`,
@@ -186,6 +198,8 @@ export default function ReelStrip() {
       </div>
 
       <Perforations />
+      </div>
+      </div>
       </div>
     </section>
   );
