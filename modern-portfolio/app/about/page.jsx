@@ -1,7 +1,6 @@
 import SectionHead from '../../components/section-head';
 import ContactSection from '../../components/contact-section';
-import MediaEmbed from '../../components/media-embed';
-import { embedUrlFor } from '../../lib/work';
+import Image from 'next/image';
 
 const ABOUT_CLIP = 'https://www.instagram.com/p/DgIpuKqPFgp/';
 
@@ -78,14 +77,49 @@ export default function About() {
           </p>
         </div>
 
-        {/* Her own introduction, in the medium she works in. A still
-            headshot said less here than thirty seconds of her presenting
-            does, on a page whose whole claim is that she is multimedia. */}
+        {/* The headshot stays the cover, but it is the poster frame for her
+            introduction rather than a portrait. The play target is centred
+            because that is where a reader looks for one, and the line
+            underneath names the destination, so neither the cue nor where
+            it goes is left to be guessed at. */}
         <div className="mt-10 lg:mt-0">
-          <MediaEmbed
-            src={embedUrlFor(ABOUT_CLIP)}
-            title="About me, a short introduction from Nazeefa Ahmed"
-          />
+          <a
+            href={ABOUT_CLIP}
+            target="_blank"
+            rel="noopener"
+            aria-label="Watch my introduction video on Instagram"
+            className="group block"
+          >
+            <div className="relative aspect-[3/4] overflow-hidden border border-rule bg-tile">
+              <Image
+                src="/nazeefa-headshot.jpg"
+                alt="Nazeefa Ahmed"
+                fill
+                sizes="(max-width: 1024px) 100vw, 340px"
+                className="object-cover object-top transition-opacity duration-200
+                           group-hover:opacity-85"
+                priority
+              />
+
+              <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
+                <span
+                  className="grid place-items-center w-[68px] h-[68px] rounded-full bg-signal
+                             shadow-[0_2px_20px_rgba(0,0,0,0.4)]
+                             transition-transform duration-200
+                             group-hover:scale-110 group-focus-visible:scale-110
+                             motion-reduce:!transform-none"
+                >
+                  <svg viewBox="0 0 24 24" className="w-7 h-7 translate-x-[2px]" fill="#FFFFFF">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+              </span>
+            </div>
+
+            <span className="link-accent font-mono text-[11px] inline-block mt-3">
+              Watch my intro on Instagram
+            </span>
+          </a>
         </div>
       </div>
 
