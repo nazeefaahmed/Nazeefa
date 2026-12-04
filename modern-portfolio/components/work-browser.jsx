@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import SectionHead from './section-head';
+import TimelineRuler from './timeline-ruler';
+import MediumGraphic from './medium-graphic';
 import {
   KINDS,
   MEDIA,
@@ -35,6 +37,7 @@ const FEATURE_SPANS = [
 // kicker already carries and the same device as the chyron.
 function WorkCard({ item, feature = false }) {
   const flag = flagFor(item);
+  const medium = mediumFor(item);
 
   return (
     <a
@@ -77,6 +80,8 @@ function WorkCard({ item, feature = false }) {
             {item.note}
           </p>
         )}
+
+        <MediumGraphic medium={medium} seed={item.title} color={flag || 'var(--brand)'} />
 
         {/* Pinned to the foot so the dates line up across cards of
             different heights. */}
@@ -296,8 +301,24 @@ export default function WorkBrowser() {
             but no two rows share a rhythm. Cards on a wide span carry a
             larger headline, so the hierarchy comes from the grid rather than
             from singling one story out in oversized type. */}
+      </section>
+
+      {/* The ruler rides at the top of the viewport for the length of the
+          sequence, the way an edit timeline keeps its ruler fixed above the
+          tracks while they scroll beneath. It could not stick before because
+          it lived inside a section that ends above the tracks, and a sticky
+          element is released the moment its own container scrolls past.
+          Offset by the height of the site header so the two stack. */}
+      <div className="sticky top-[61px] z-30 bg-paper">
+        <div className="max-w-6xl mx-auto container-px pt-3">
+          <TimelineRuler />
+        </div>
+      </div>
+
+      <section className="max-w-6xl mx-auto container-px">
+
         {featured.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 mt-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 mt-5">
             {featured.map((item, index) => {
               const span = FEATURE_SPANS[index % FEATURE_SPANS.length];
               return (
@@ -315,26 +336,43 @@ export default function WorkBrowser() {
           </p>
         )}
 
-        {/* The media sit inside this section rather than beside it. They
-            used to be top-level sections carrying the same chyron as
-            "Selected work", which made Social read as a category of its own
-            standing alongside the work instead of a part of it. Same content,
-            demoted one level: the chyron marks the section, the display face
-            marks a medium within it. */}
-        {sections.map((section) => (
-          <div key={section.id} id={section.id} className="pt-14 lg:pt-16 scroll-mt-24">
-            <div className="rule-b pb-3">
-              <h3 className="font-display text-[clamp(19px,2.3vw,25px)] font-black uppercase tracking-[-0.01em]">
-                {section.label}
-              </h3>
-            </div>
-
-            {section.groups.map((group) => (
-              <Group key={group.id} group={group} showLabel={section.groups.length > 1} />
-            ))}
-          </div>
-        ))}
       </section>
+
+      {/* Alternating full-bleed bands. The page was one unbroken field of
+          paper from the masthead to the footer, which is the other half of
+          why it read as flat: nothing told the eye where one body of work
+          ended and the next began.
+          
+          The band is a ground change, not a rank signal. These are still
+          subordinate to "Selected work" above, which is why the chyron
+          appears once and these keep the smaller display heading. */}
+      {sections.map((section, index) => (
+        <div
+          key={section.id}
+          id={section.id}
+          className={`scroll-mt-24 ${index % 2 === 1 ? 'band' : ''}`}
+        >
+          <div className="max-w-6xl mx-auto container-px py-12 lg:py-14">
+            <div className="lg:grid lg:grid-cols-[132px_1fr]">
+              {/* Track header. Sits in its own gutter against a vertical
+                  rule, the way a timeline names V1 or A1 down the left of
+                  the sequence. */}
+              <div className="lg:sticky lg:top-24 lg:self-start lg:pr-5 lg:text-right">
+                <h3 className="font-display text-[clamp(18px,2vw,22px)] font-black uppercase tracking-[-0.01em] leading-none">
+                  {section.label}
+                </h3>
+                <p className="meta mt-2 tracking-[0.14em]">{section.trackId}</p>
+              </div>
+
+              <div className="lg:border-l lg:border-ink lg:pl-6 mt-5 lg:mt-0">
+                {section.groups.map((group) => (
+                  <Group key={group.id} group={group} showLabel={section.groups.length > 1} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
     </>
   );
 }

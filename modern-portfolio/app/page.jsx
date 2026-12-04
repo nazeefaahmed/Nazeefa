@@ -4,6 +4,7 @@ import Hero from '../components/hero';
 import MediaEmbed from '../components/media-embed';
 import ContactSection from '../components/contact-section';
 import WorkBrowser from '../components/work-browser';
+import ReelStrip from '../components/reel-strip';
 import { DataStore } from '../lib/dataStoreFirebase';
 import { CATALOGUE_MEDIA_KEYS, mediaKey } from '../lib/work';
 
@@ -62,6 +63,8 @@ export default async function Page() {
   return (
     <main>
       <Hero />
+
+      <ReelStrip />
 
       {/* Selected work, then every kind of work in its own section, with a
           beat filter across the top. */}

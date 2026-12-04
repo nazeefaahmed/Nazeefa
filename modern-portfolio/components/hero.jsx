@@ -37,12 +37,19 @@ export default function Hero() {
         {/* Sized to clear the seven names on one line at the container's
             full width. Below that it wraps rather than overflowing, because
             forcing a single line on a phone would just cut the list off. */}
-        <ul className="flex flex-wrap lg:flex-nowrap gap-x-5 xl:gap-x-7 gap-y-1 mt-2.5">
+        {/* Masthead plates rather than a line of plain text. The reference
+            for this row is the "as seen in" logo strip every working
+            journalist's site carries; these are typographic plates rather
+            than the publishers' actual marks, which are trademarks and not
+            mine to redistribute. Swapping in real logo files later is a
+            change to this block alone. */}
+        <ul className="flex flex-wrap lg:flex-nowrap gap-2 mt-3">
           {OUTLETS.map((outlet) => (
             <li
               key={outlet}
-              className="font-display text-[clamp(13px,1.35vw,16px)] font-semibold
-                         tracking-[-0.01em] whitespace-nowrap"
+              className="border border-rule bg-surface px-3 py-2
+                         font-display text-[clamp(11px,1.15vw,13.5px)] font-bold
+                         uppercase tracking-[0.04em] whitespace-nowrap leading-none"
             >
               {outlet}
             </li>

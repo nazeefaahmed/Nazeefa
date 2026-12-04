@@ -46,7 +46,7 @@ export default function About() {
       </h1>
 
       <div className="grid lg:grid-cols-[1fr_320px] lg:gap-14 mt-10">
-        <div className="max-w-[38em]">
+        <div className="max-w-[33em]">
           <p className="text-[17px] leading-[1.65] text-soft">
             My beat is the economy, and I aim to tell stories about it in ways a person
             can actually use. A mortgage rate stays abstract until you are the one
