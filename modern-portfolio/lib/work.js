@@ -996,7 +996,9 @@ export const SHOWCASE = SHOWCASE_HREFS.map((href) =>
 // Outlets named in the hero strip. Recruiters recognise mastheads faster than
 // they read prose, so this is the cheapest credibility on the page.
 export const OUTLETS = [
-  'Science',
+  // Spelled out here, unlike the per-piece outlet labels. On its own in a
+  // crawl of mastheads, "Science" reads as a subject rather than a title.
+  'Science Magazine',
   'National Mortgage News',
   'The Chief',
   'NYC News Service',

@@ -1,16 +1,18 @@
 "use client";
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { NAME } from '../lib/site';
 import HeroNav from './hero-nav';
 
-// Wordmark, section clips, theme control.
+// Section clips and the theme control, right aligned.
+//
+// No wordmark. Her name is set across the hero at display size and the tab
+// title carries it everywhere else, so repeating it in the corner was the
+// third time of asking. Home is still reachable: Work points at the
+// homepage, as does every link in the footer.
 //
 // The links used to sit here at 10px, which is the size a utility nav gets
 // and far too quiet for the four places a visitor actually needs. They are
-// back in the header but drawn as clips at 13px, the same object the work
-// cards are built from, so navigation is reachable from anywhere on the page
-// without being a whisper.
+// drawn as clips at 13px now, the same object the work cards are built
+// from.
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
 
@@ -34,13 +36,6 @@ export default function Header() {
       }`}
     >
       <div className="max-w-6xl mx-auto container-px py-2.5 flex items-center gap-4 sm:gap-6">
-        <Link
-          href="/"
-          className="font-display text-[15px] font-black uppercase tracking-[-0.01em] shrink-0"
-        >
-          {NAME}
-        </Link>
-
         {/* Pushed right, with min-w-0 so the scroll container can shrink
             below its content width on a narrow screen instead of forcing
             the header wider. */}
