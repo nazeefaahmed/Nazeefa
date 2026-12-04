@@ -10,7 +10,7 @@ import { GREETING, GREETING_SUB } from '../lib/site';
 // sentence broken across two sizes.
 export default function Hero() {
   return (
-    <header className="max-w-6xl mx-auto container-px pt-28 lg:pt-32">
+    <header className="max-w-6xl mx-auto container-px pt-20 lg:pt-24">
       {/* The location super and its tally light are gone: the line below now
           says New York City, and stating it twice in three lines was the
           clumsiest thing on the page. The headshot that sat to the right of

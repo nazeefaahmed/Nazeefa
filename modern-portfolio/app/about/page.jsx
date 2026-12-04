@@ -37,7 +37,7 @@ const RECOGNITION = [
 
 export default function About() {
   return (
-    <main className="max-w-6xl mx-auto container-px pt-28 lg:pt-32 pb-24">
+    <main className="max-w-6xl mx-auto container-px pt-20 lg:pt-24 pb-24">
       <p className="kicker text-[13px] tracking-[0.12em]">About</p>
 
       <h1 className="font-serif text-display-md font-medium mt-4 max-w-[16em]">

@@ -296,7 +296,7 @@ function Bullets({ bullets }) {
 
 export default function Resume() {
   return (
-    <main className="max-w-6xl mx-auto container-px pt-28 lg:pt-32 pb-24">
+    <main className="max-w-6xl mx-auto container-px pt-20 lg:pt-24 pb-24">
       <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
         <p className="kicker text-[13px] tracking-[0.12em]">Resume</p>
         <p className="meta ml-auto no-print">Print or save as PDF from your browser</p>
