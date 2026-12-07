@@ -31,11 +31,24 @@ export default function Header() {
 
   return (
     <header
+      // Safe area padding keeps the bar clear of a camera cutout on any
+      // handset that hands the page the full screen, and of the notch on
+      // the leading edge in landscape. It resolves to zero everywhere else.
+      style={{
+        paddingTop: 'env(safe-area-inset-top)',
+        paddingLeft: 'env(safe-area-inset-left)',
+        paddingRight: 'env(safe-area-inset-right)',
+      }}
       className={`no-print fixed top-0 left-0 right-0 z-50 bg-paper transition-[border-color] duration-200 ${
         scrolled ? 'border-b border-rule' : 'border-b border-transparent'
       }`}
     >
-      <div className="max-w-6xl mx-auto container-px py-2.5 flex items-center gap-4 sm:gap-6">
+      {/* Tighter gutters and gap than the page measure on a phone: at 360px
+          the page padding and the gap alone were costing 64px, which was the
+          difference between the four plates fitting and Contact sliding under
+          the theme control. */}
+      <div className="max-w-6xl mx-auto px-3 sm:px-8 md:px-12 lg:px-16 py-2.5
+                      flex items-center gap-2 sm:gap-6">
         {/* Pushed right, with min-w-0 so the scroll container can shrink
             below its content width on a narrow screen instead of forcing
             the header wider. */}

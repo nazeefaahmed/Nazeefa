@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState('system');
+  const [theme, setTheme] = useState('light');
 
   useEffect(() => {
-    const stored = localStorage.getItem('theme') || 'system';
+    const stored = localStorage.getItem('theme') || 'light';
     setTheme(stored);
     document.documentElement.classList.toggle('dark', getIsDark(stored));
   }, []);
@@ -18,10 +18,12 @@ export function ThemeProvider({ children }) {
     document.documentElement.classList.toggle('dark', getIsDark(next));
   }
 
+  // Light is the default, and the only thing that makes it dark is the
+  // visitor asking for dark. Following the operating system meant a phone
+  // set to dark loaded the site dark, which also disagreed with the inline
+  // script in the layout and flipped the page after first paint. A stored
+  // 'system' from before resolves to light for the same reason.
   function getIsDark(value) {
-    if (value === 'system') {
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
     return value === 'dark';
   }
 
@@ -34,7 +36,7 @@ export function ThemeToggleButton() {
   return (
     <button
       onClick={() => {
-        const current = localStorage.getItem('theme') || 'system';
+        const current = localStorage.getItem('theme') || 'light';
         const next = current === 'dark' ? 'light' : 'dark';
         localStorage.setItem('theme', next);
         document.documentElement.classList.toggle('dark', next === 'dark');
