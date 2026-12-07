@@ -1,7 +1,14 @@
 'use client';
 
 import Image from 'next/image';
-import { useScrubbedFrames, frameTransform, Perforations } from './strip-scrub';
+import {
+  useScrubbedFrames,
+  useCompact,
+  useStripPan,
+  frameTransform,
+  Perforations,
+  COMPACT_MOTION,
+} from './strip-scrub';
 
 // Frames lifted from the showreel, run full bleed as a filmstrip.
 //
@@ -45,6 +52,11 @@ const FRAMES = [
 
 export default function ReelStrip() {
   const [trackRef, active, pinned] = useScrubbedFrames(FRAMES.length);
+  const compact = useCompact();
+  // Only a pinned strip can be panned: without the pinning there is no
+  // scrub driving it, and the row goes back to being swipeable by hand.
+  const panned = pinned && compact;
+  const [rowRef, panX] = useStripPan(active, panned);
 
   return (
     <section className="mt-16" aria-labelledby="reel-heading">
@@ -54,8 +66,8 @@ export default function ReelStrip() {
           out. The heading sits inside the sticky block rather than above
           it, otherwise it scrolls away and leaves the strip unlabelled for
           the length of the animation. */}
-      <div ref={trackRef} className={pinned ? 'relative h-[260vh]' : 'relative'}>
-      <div className={pinned ? 'sticky top-[14vh]' : ''}>
+      <div ref={trackRef} className={pinned ? 'relative h-[260dvh]' : 'relative'}>
+      <div className={pinned ? 'sticky top-[14dvh]' : ''}>
       <div className="max-w-6xl mx-auto container-px pb-6">
         <h2
           id="reel-heading"
@@ -69,7 +81,19 @@ export default function ReelStrip() {
       <div className="bg-tile">
       <Perforations />
 
-      <div className="flex gap-2 px-3 sm:px-10 lg:px-16 py-5 overflow-x-auto lg:overflow-visible [perspective:1150px]">
+      {/* The clip holds the padding and hides the overflow; the row inside
+          it is what travels. Perspective sits on the row so the frames are
+          its direct children and keep their depth through the pan. */}
+      <div
+        className={`px-3 sm:px-10 lg:px-16 py-5 ${
+          panned ? 'overflow-hidden' : 'overflow-x-auto lg:overflow-visible'
+        }`}
+      >
+      <div
+        ref={rowRef}
+        className="flex gap-2 [perspective:1150px] [transform-style:preserve-3d]"
+        style={panned ? { transform: `translateX(${panX}px)` } : undefined}
+      >
         {FRAMES.map((frame, index) => {
           const external = frame.href.startsWith('http');
 
@@ -79,7 +103,7 @@ export default function ReelStrip() {
               href={frame.href}
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener' : undefined}
-              style={frameTransform(active, index)}
+              style={frameTransform(active, index, compact ? COMPACT_MOTION : undefined)}
               className="group relative shrink-0 w-[78vw] sm:w-[46vw] lg:w-auto lg:flex-1 aspect-video
                          [transform-style:preserve-3d] will-change-transform
                          transition-transform duration-75 ease-linear
@@ -108,6 +132,7 @@ export default function ReelStrip() {
             </a>
           );
         })}
+      </div>
       </div>
 
       <Perforations />

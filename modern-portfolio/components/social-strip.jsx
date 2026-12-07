@@ -1,7 +1,14 @@
 'use client';
 
 import Image from 'next/image';
-import { useScrubbedFrames, frameTransform, Perforations } from './strip-scrub';
+import {
+  useScrubbedFrames,
+  useCompact,
+  useStripPan,
+  frameTransform,
+  Perforations,
+  COMPACT_MOTION,
+} from './strip-scrub';
 
 // The second band, and the answer to the line the first one ends on.
 //
@@ -53,6 +60,9 @@ const FRAMES = [
 
 export default function SocialStrip() {
   const [trackRef, active, pinned, progress] = useScrubbedFrames(FRAMES.length);
+  const compact = useCompact();
+  const panned = pinned && compact;
+  const [rowRef, panX] = useStripPan(active, panned);
 
   // Same timing as the reel above: the tail lands once the frames have had
   // their turn, so the sentence finishes as the sequence does. The half
@@ -64,8 +74,8 @@ export default function SocialStrip() {
       {/* Same pinned track as the reel above: the band holds still on screen
           while the surplus scroll plays the frames through. Taller than the
           first because there is one more frame to get through. */}
-      <div ref={trackRef} className={pinned ? 'relative h-[300vh]' : 'relative'}>
-      <div className={pinned ? 'sticky top-[12vh]' : ''}>
+      <div ref={trackRef} className={pinned ? 'relative h-[300dvh]' : 'relative'}>
+      <div className={pinned ? 'sticky top-[12dvh]' : ''}>
       <div className="max-w-6xl mx-auto container-px pb-5">
         <h2
           id="social-reel-heading"
@@ -89,11 +99,25 @@ export default function SocialStrip() {
       <div className="bg-tile">
       <Perforations />
 
-      {/* Height is tied to the viewport rather than the column width, so a
-          tall 9:16 frame cannot outgrow the pinned band on a short screen
-          the way a width-driven one would. */}
-      <div className="flex gap-2 justify-start lg:justify-center px-3 sm:px-10 lg:px-16 py-4
-                      overflow-x-auto lg:overflow-visible [perspective:1150px]">
+      {/* Height is tied to the viewport rather than the column width, on
+          every screen. A 9:16 frame sized off the width overflowed the band
+          on a short phone and cut the bottom perforations off; driving it
+          from the height means a shorter screen gets a smaller frame
+          instead of a clipped one. */}
+      {/* The clip holds the padding and hides the overflow; the row inside
+          it is what travels. Perspective sits on the row so the frames are
+          its direct children and keep their depth through the pan. */}
+      <div
+        className={`px-3 sm:px-10 lg:px-16 py-4 ${
+          panned ? 'overflow-hidden' : 'overflow-x-auto lg:overflow-visible'
+        }`}
+      >
+      <div
+        ref={rowRef}
+        className="flex gap-2 justify-start lg:justify-center
+                   [perspective:1150px] [transform-style:preserve-3d]"
+        style={panned ? { transform: `translateX(${panX}px)` } : undefined}
+      >
         {/* aria-label is set outright because the outlet and title are two
             block spans, and the accessible name computation runs them
             together into one unreadable word. */}
@@ -104,9 +128,13 @@ export default function SocialStrip() {
             target="_blank"
             rel="noopener"
             aria-label={`${frame.label}, ${frame.outlet}`}
-            style={frameTransform(active, index, { lift: 105, rise: 10, turn: 96, grow: 0.05 })}
-            className="group relative shrink-0 w-[58vw] sm:w-[34vw] lg:w-auto lg:h-[44vh] lg:max-h-[420px]
-                       aspect-[9/16]
+            style={frameTransform(
+              active,
+              index,
+              compact ? COMPACT_MOTION : { lift: 105, rise: 10, turn: 96, grow: 0.05 }
+            )}
+            className="group relative shrink-0 w-auto h-[min(58dvh,480px)]
+                       lg:h-[44dvh] lg:max-h-[420px] aspect-[9/16]
                        [transform-style:preserve-3d] will-change-transform
                        transition-transform duration-75 ease-linear
                        focus-visible:outline-offset-[-3px]
@@ -116,7 +144,7 @@ export default function SocialStrip() {
               src={frame.src}
               alt={frame.alt}
               fill
-              sizes="(max-width: 640px) 58vw, (max-width: 1024px) 34vw, 250px"
+              sizes="(max-width: 1024px) 280px, 250px"
               className="object-cover transition-opacity duration-200 group-hover:opacity-70"
             />
 
@@ -137,6 +165,7 @@ export default function SocialStrip() {
             </span>
           </a>
         ))}
+      </div>
       </div>
 
       <Perforations />
