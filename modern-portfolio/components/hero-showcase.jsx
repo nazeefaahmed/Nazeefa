@@ -8,41 +8,58 @@ import { SHOWCASE, embedUrlFor, formatDate } from '../lib/work';
 // caption underneath says what they are looking at — an embed on its own
 // reads as a social feed, not as a portfolio.
 //
-// Columns are capped near 320px because these are 9:16 verticals: any wider
-// and two of them push the whole page down before a recruiter has read a
-// single headline.
+// The row under the lead is capped near 320px a column because those are
+// 9:16 verticals: any wider and they push the whole page down before a
+// recruiter has read a single headline.
+function ShowcaseTile({ item, className }) {
+  const embed = embedUrlFor(item.href);
+  if (!embed) return null;
+
+  return (
+    <figure className={className}>
+      <MediaEmbed src={embed} title={item.title} />
+
+      <figcaption className="mt-3">
+        <div className="flex items-baseline gap-3">
+          <span className="kicker">{item.outlet}</span>
+          <span className="meta ml-auto whitespace-nowrap">{formatDate(item.date)}</span>
+        </div>
+        <a
+          href={item.href}
+          target="_blank"
+          rel="noopener"
+          className="hed block text-[17px] mt-1.5 hover:text-brand transition-colors"
+        >
+          {item.title}
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
+
+// The first piece is the lead and gets a row of its own; it is a horizontal
+// clip, so it can run wide without pushing the page down the way a vertical
+// would. The rest sit in a row beneath it.
 export default function HeroShowcase() {
   if (SHOWCASE.length === 0) return null;
 
+  const [lead, ...rest] = SHOWCASE;
+
   return (
     <section className="mt-10" aria-label="Featured work">
-      <div className="flex flex-wrap gap-6">
-        {SHOWCASE.map((item) => {
-          const embed = embedUrlFor(item.href);
-          if (!embed) return null;
+      <ShowcaseTile item={lead} className="w-full max-w-[600px] mx-auto" />
 
-          return (
-          <figure key={item.href} className="w-full sm:w-[290px] lg:w-[300px]">
-            <MediaEmbed src={embed} title={item.title} />
-
-            <figcaption className="mt-3">
-              <div className="flex items-baseline gap-3">
-                <span className="kicker">{item.outlet}</span>
-                <span className="meta ml-auto whitespace-nowrap">{formatDate(item.date)}</span>
-              </div>
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noopener"
-                className="hed block text-[17px] mt-1.5 hover:text-brand transition-colors"
-              >
-                {item.title}
-              </a>
-            </figcaption>
-          </figure>
-          );
-        })}
-      </div>
+      {rest.length > 0 && (
+        <div className="mt-10 flex flex-wrap items-start justify-center gap-6">
+          {rest.map((item) => (
+            <ShowcaseTile
+              key={item.href}
+              item={item}
+              className="w-full sm:w-[290px] lg:w-[300px]"
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

@@ -174,6 +174,17 @@ export const WORK = [
     beats: ['economy', 'politics'],
   },
   {
+    title: 'In an expensive city, unemployment stretches household budgets',
+    outlet: '@nazreports',
+    date: '2026-12-10',
+    href: 'https://www.instagram.com/p/DgwbrMUv6xI/',
+    kind: 'on-camera',
+    beats: ['economy'],
+    format: 'TV package',
+    note: 'Reported and fronted. City resources and nonprofits that help New Yorkers out of work are seeing added demand.',
+    featured: true,
+  },
+  {
     title: 'Midterms: “democracy itself is on the ballot”',
     outlet: 'NYC News Service',
     date: '2026-10-07',
@@ -997,7 +1008,9 @@ export const WORK = [
 // than duplicated, so the title, outlet and date still come from the single
 // catalogue record below and cannot drift from it.
 export const SHOWCASE_HREFS = [
-  // Instagram either side, the Science TikTok in the middle.
+  // The first entry is the lead and gets a row of its own. The rest sit in a
+  // row beneath it: Instagram either side, the Science TikTok in the middle.
+  'https://www.instagram.com/p/DgwbrMUv6xI/',
   'https://www.instagram.com/p/DYP2xGqvi2c/',
   'https://www.tiktok.com/@sciencemagazine/video/7537326976789400862',
   'https://www.instagram.com/p/DQmqLeIDlrr/',

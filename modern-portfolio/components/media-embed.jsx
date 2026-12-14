@@ -57,7 +57,14 @@ const IG_FALLBACK_HEIGHT_PX = 640;
 // against the live embed at 46px including its separator.
 const IG_COMMENT_ROW_PX = 46;
 
+// Instagram's embed will not lay itself out narrower than this. Give it less
+// and it keeps its 326px layout and overflows, so the tile's right edge
+// slices through the video. In a narrower tile the iframe is rendered at
+// this width and scaled down to fit, the same way the TikTok card is.
+const IG_MIN_WIDTH_PX = 326;
+
 function InstagramFrame({ src, title }) {
+  const [containerRef, tileWidth] = useElementWidth();
   const iframeRef = useRef(null);
   const [frameHeight, setFrameHeight] = useState(null);
   const [timedOut, setTimedOut] = useState(false);
@@ -93,20 +100,31 @@ function InstagramFrame({ src, title }) {
 
   const measured = frameHeight ?? IG_FALLBACK_HEIGHT_PX;
 
+  // Scale only when the tile is too narrow for Instagram's layout; wider
+  // tiles get a full-width iframe that reflows on its own. The reported
+  // height is in the iframe's own pixels, so it is scaled with it.
+  const scale = tileWidth && tileWidth < IG_MIN_WIDTH_PX ? tileWidth / IG_MIN_WIDTH_PX : 1;
+
   // The tile is shorter than the frame, so the last row falls outside it and
   // is clipped by the tile's overflow. The iframe itself keeps its full
   // height; squashing it would compress the video instead.
-  const visible = Math.max(120, measured - IG_COMMENT_ROW_PX);
+  const visible = Math.max(120, Math.round((measured - IG_COMMENT_ROW_PX) * scale));
 
   return (
-    <Tile style={{ height: `${visible}px` }}>
+    <Tile containerRef={containerRef} style={{ height: `${visible}px` }}>
       <iframe
         ref={iframeRef}
         src={src}
         title={title}
         scrolling="no"
-        className="absolute left-0 top-0 w-full border-0 transition-opacity duration-300"
-        style={{ height: `${measured}px`, opacity: frameHeight || timedOut ? 1 : 0 }}
+        className="absolute left-0 top-0 border-0 transition-opacity duration-300"
+        style={{
+          width: scale < 1 ? `${IG_MIN_WIDTH_PX}px` : '100%',
+          height: `${measured}px`,
+          transform: scale < 1 ? `scale(${scale})` : undefined,
+          transformOrigin: '0 0',
+          opacity: frameHeight || timedOut ? 1 : 0,
+        }}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen
       />
