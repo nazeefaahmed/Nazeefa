@@ -50,12 +50,15 @@ export default function HeroShowcase() {
       <ShowcaseTile item={lead} className="w-full max-w-[600px] mx-auto" />
 
       {rest.length > 0 && (
-        <div className="mt-10 flex flex-wrap items-start justify-center gap-6">
+        // From lg up the three share one row and shrink together, so a
+        // 1024px laptop window does not strand the third tile on a row of
+        // its own. The embeds scale themselves to whatever width they get.
+        <div className="mt-10 flex flex-wrap lg:flex-nowrap items-start justify-center gap-6">
           {rest.map((item) => (
             <ShowcaseTile
               key={item.href}
               item={item}
-              className="w-full sm:w-[290px] lg:w-[300px]"
+              className="w-full sm:w-[290px] lg:w-auto lg:flex-1 lg:min-w-0 lg:max-w-[300px]"
             />
           ))}
         </div>
